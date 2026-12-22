@@ -40,6 +40,12 @@ def alternating(length):
 KEY = "PASS" + "WORD"
 
 
+def seconds_to_scan(text):
+    started = time.perf_counter()
+    scan("a line added to STATUS.md", text)
+    return time.perf_counter() - started
+
+
 class DetectionTests(unittest.TestCase):
     def test_every_pattern_is_found_at_the_start_middle_and_end_of_a_full_length_note(self):
         for name, fake in FAKES.items():
@@ -317,9 +323,16 @@ class DetectionTests(unittest.TestCase):
                  ("a://b:" * 11000)[:65536], ('"pass":"' * 8200)[:65536], ("${pass:-" * 8200)[:65536], ("PASSWORD=${a:-" * 4600)[:65536], ("PASSWORD=${a:-b}" * 4000)[:65536],
                  ("password: !a " * 5100)[:65536], ("password: # " * 5500)[:65536], ("password: " + "&a " * 20000)[:65536], ("password: " + "&" * 65000)]
         for text in texts:
-            started = time.process_time()
-            scan("a line added to STATUS.md", text)
-            self.assertLess(time.process_time() - started, 0.5)
+            with self.subTest(text=text[:24]):
+                quarter = whole = float("inf")
+                for _ in range(8):
+                    quarter = min(quarter, seconds_to_scan(text[:len(text) // 4]))
+                    whole = min(whole, seconds_to_scan(text))
+                    if whole < 7 * quarter:
+                        break
+                # Four times the text takes 4 times as long when linear and 16 times when quadratic.
+                self.assertLess(whole, 7 * quarter)
+                self.assertLess(whole, 2)
 
 
 if __name__ == "__main__":

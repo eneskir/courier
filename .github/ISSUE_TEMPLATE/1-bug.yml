@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as expected.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: The steps or commands, one per line.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Paste the output. Remove project names and paths you don't want to publish.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Operating system, Python version and AI tool
+      placeholder: Windows 11, Python 3.12, Claude Code
+    validations:
+      required: true

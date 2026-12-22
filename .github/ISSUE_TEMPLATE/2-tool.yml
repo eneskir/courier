@@ -1,0 +1,23 @@
+name: Tool report
+description: Tell us whether the handoff works in an AI tool that is not tested yet.
+labels: ["tool"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool, version and operating system
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Which instruction file did you put the block in?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened when you typed "continue" and "wrap up"?
+      description: Paste the output. Remove project names and paths you don't want to publish.
+    validations:
+      required: true

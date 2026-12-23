@@ -24,11 +24,11 @@ It works where the tool can open files on your computer: in Claude Code (the **C
 
 ## Start
 
-Open a new chat there, in any project folder, and paste this, with the address of this page in place of ADDRESS:
+Open a new chat there, in any project folder, and paste this:
 
 ```text
 Set up my shared brain. Copy the folder "brain" from
-ADDRESS
+https://github.com/eneskir/shared-second-brain
 into my user folder. If a folder with that name is already
 there, stop and ask me. Check that START.md, me.md, SAVE.md
 and SETUP.md arrived, then follow SETUP.md.

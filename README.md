@@ -27,7 +27,11 @@ It works where the tool can open files on your computer: in Claude Code (the **C
 Open a new chat there, in any project folder, and paste this, with the address of this page in place of ADDRESS:
 
 ```text
-Set up my shared brain. Copy the folder "brain" from ADDRESS into my user folder. If a folder with that name is already there, stop and ask me. Check that START.md, me.md, SAVE.md and SETUP.md arrived, then follow SETUP.md.
+Set up my shared brain. Copy the folder "brain" from
+ADDRESS
+into my user folder. If a folder with that name is already
+there, stop and ask me. Check that START.md, me.md, SAVE.md
+and SETUP.md arrived, then follow SETUP.md.
 ```
 
 1. The tool copies the folder and shows you the lines it wants to add to its own settings, so that it reads the folder in every chat and can save in it. Your settings stay as they are until you say yes.

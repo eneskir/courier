@@ -11,13 +11,17 @@ Capital names belong to the brain, and an update replaces them. Small names are 
 | `START.md` | how to use the brain | in every chat |
 | `me.md` | what is true everywhere, and one line per topic | in every chat |
 | `SAVE.md` | how to save | when it saves something |
-| `SETUP.md` | how to connect, update, move and disconnect | when you ask for it |
+| `SETUP.md` | how to connect tools and notes, update, move and disconnect | when you ask for it |
 | `rules/<topic>.md` | your rules and facts for one kind of work | when a task fits the topic |
 | `projects/<name>.md` | where a project stands, what is next, its decisions and its own rules | when you work on it |
 | `history/<month>.md` | what you changed or dropped | when you ask about the past |
 | `connections.md` | which tools are connected, and what was added to their settings | when you move or disconnect |
 
 The folders appear when the first thing is saved in them. The files open in any editor, and the folder may be inside an Obsidian vault.
+
+## Notes you already have
+
+Say "Connect my notes to my shared brain" and name the folder. Nothing is copied. `me.md` gets one line per note or folder that says when to open it, so your notes stay the only place where each fact is kept. New facts about you go into those notes, rules for your tools go into the brain. Notes you call private are opened only to answer you, as far as a tool follows the text.
 
 What a file says is what holds now. An old rule leaves the file and moves to `history/`, so that a tool does not take it for the current one.
 

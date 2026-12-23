@@ -1,7 +1,7 @@
 # Saving
 
 1. Follow the correction at once. Save what I said, never wider than I said it. If you are not sure where it belongs, choose the best place and tell me; do not wait for an answer.
-2. Find the entry by meaning. One thing, one entry, one place:
+2. Search all files here for an entry about the same thing, whatever words it uses. Found one? Change that one, do not add a second. One thing, one entry, one place:
    - true everywhere: me.md, under "With me"
    - a rule or a fact for one kind of work: rules/<topic>.md
    - anything about one project, its decisions and its own rules too: projects/<name>.md
@@ -10,7 +10,7 @@
 5. Any other change or removal of an entry: first add the old one to the end of history/<year-month>.md as `date | file#key | old text`, check that it is there, then change it and keep its key. To bring an old one back, save the current one the same way. Only the "Now" line of a project is simply rewritten.
 6. New rules file, or a rule that its topic line would not lead to: update the line under Topics in me.md. It says when the file is needed, in the words a task would use, and holds no rule itself. At most 100 characters.
 7. I corrected you although the entry already says it? If you had not opened the file, make its topic line clearer. If you had, rewrite the entry as a check to do right before the action.
-8. Open every changed file again. Check that the change is there and nothing else was lost, then tell me what changed and where.
+8. Open every changed file again. Check that the change is there, that a topic line in me.md names this kind of work, and that nothing else was lost. Then tell me what changed and where.
 
 If writing fails, say what was saved and what was not, and keep following the correction. Never say it is saved, and do not use your own memory instead.
 

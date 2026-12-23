@@ -56,6 +56,7 @@ Correct a tool as usual. It saves the corrections that should apply again. You c
 - "What do you know about how I write captions? Where did you find it?"
 - "Bring back my old rule about prices."
 - "Erase everything about my back injury for good."
+- "Connect my notes in C:/Users/you/Notes to my shared brain." For notes you already have, such as an Obsidian vault. They stay where they are, and your tools open the right one when a task needs it.
 - "Update my shared brain." It shows you what is new and asks first. Your own files stay as they are.
 - "Disconnect my shared brain." Say it in each tool, and delete the folder afterwards if you like.
 
@@ -69,11 +70,11 @@ Every step below was asked in a new chat. A step counts only if the reply was ri
 |---|---|
 | Claude Code and Codex teaching each other | 32 of 32 |
 | Claude Code, in a folder filled to look like a year of use | 41 of 41 |
-| A small, cheap model (Haiku) | 80 of 82 |
+| A small, cheap model (Haiku) | 81 of 82 |
 
 It was tried with Claude Code and Codex on Windows. Setup lines for eleven other tools, Cursor, Copilot and Antigravity among them, come from their own documents and nobody has tried them yet. The same goes for macOS and Linux. [All results, and what failed on the way](docs/evidence.md).
 
-An empty brain adds about 400 tokens to each chat, the length of a short email. The folder with a year's worth of notes adds about 850. Opening a rule costs a little extra.
+An empty brain adds about 400 tokens to each chat, the length of a short email. The folder with a year's worth of notes adds about 870. Opening a rule costs a little extra.
 
 ## Before you trust it
 

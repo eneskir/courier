@@ -6,6 +6,7 @@ A file-based shared brain that hands a project over between AI coding tools: Pyt
 
 - `run.py` starts `shared_brain/cli.py` from any folder.
 - `shared_brain/` is the product. `journal.jsonl` is the only source of truth; `STATUS.md` is rendered from it (`store.py`, `records.py`, `render.py`), and edits typed into `STATUS.md` are read back by `edits.py`.
+- `brain/` is the folder of plain text every tool reads and writes; `docs/brain.md` is its setup guide. It works without the program. A change to its text is tried in real tools with `dev/brain_proof.py`.
 - `rules/` is the optional rule pack, installed only by `install --with-rules`.
 - `examples/try-it/` is a sample project; `tests/test_example.py` runs the commands in its README.
 - `dev/` holds measuring and checking scripts, not part of the product.

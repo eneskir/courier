@@ -1,8 +1,10 @@
-# Shared Second Brain
+# One Braincell
 
 [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Türkçe](docs/README.tr.md) · [日本語](docs/README.ja.md) · [简体中文](docs/README.zh-CN.md) · [한국어](docs/README.ko.md)
 
-One folder where all your AI tools share your preferences, decisions and project progress. Tell one tool, and the others can use it in their next chat.
+![A bald, very muscular grey man. Right ear: Claude (Opus 5.6). Left ear: Codex (Astra 6.3). On his forehead: one braincell. The names of other AI tools fade into the background.](docs/one-braincell.jpg)
+
+**All your AIs share it.** A second brain in one folder: Claude Code, Codex, Antigravity and your other AI tools use the same preferences, decisions and project progress. Tell one tool, and the others can use it in their next chat.
 
 It is plain text on your own computer. You can open, change or delete anything in it. There is no program to install and no account. You only need the folder `brain`; everything else on this page is about it.
 
@@ -62,11 +64,11 @@ More of these: [How it works](docs/how-it-works.md). Not sure this is the right 
 
 ## Start
 
-Open a new chat there, in any project folder, and paste this:
+Open a new chat in one of these tools, in any project folder, and paste this:
 
 ```text
 Set up my shared brain. Copy the folder "brain" from
-https://github.com/eneskir/shared-second-brain
+https://github.com/eneskir/one-braincell
 into my user folder. If a folder with that name is already
 there, stop and ask me. Check that START.md, me.md, SAVE.md,
 CARE.md and SETUP.md arrived, then follow SETUP.md.
@@ -114,4 +116,4 @@ An empty brain adds about 620 tokens to each chat, the length of an email. The f
 
 Something went wrong, or you tried it with another tool? [Tell how it went](../../issues/new/choose). For this you need a free GitHub account.
 
-License: MIT.
+License: MIT, for the text and the scripts. The man in the picture is a well-known meme and not ours. If you drew him, tell us and we take him down.

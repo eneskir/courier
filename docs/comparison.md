@@ -4,7 +4,7 @@ Several good projects give AI tools a memory made of text files. This page helps
 
 | Project | What you need besides your AI tool | Made for | It has, and we don't |
 |---|---|---|---|
-| **Shared Second Brain** (this one) | Nothing | A few short rules and notes that all your tools share, in every project | |
+| **One Braincell** (this one) | Nothing | A few short rules and notes that all your tools share, in every project | |
 | [AvenoxBeyin](https://github.com/avenoxai/avenoxbeyin) | Python 3.11 | A full memory system with its own commands. Its page is in Turkish | Search that adds fitting notes to each message, a shortcut to save from any program, a local web page, import of old chats |
 | [obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain) | git and uv | An Obsidian vault that grows with every chat, 53 commands | Reading PDFs, voice memos and web pages into notes, research, undo of a whole run |
 | [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) | Python 3.11. On Windows also WSL, to write notes | Turning what you read into linked notes with sources | A source for every claim, recovery after an interrupted write |

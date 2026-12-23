@@ -20,9 +20,11 @@ Claude Code started with an empty memory of its own, and saving there counted as
 | The same with a year's worth of notes, once | 41 of 41 |
 | Claude Code with Haiku, a small model, twice | 80 of 82 |
 | Claude Code and Codex teaching each other, 8 situations in both directions | 32 of 32 |
-| Connect, update and disconnect in Claude Code | 4 of 4 |
+| Connect, update and disconnect in Claude Code, six times | 6 of 6 |
 
 One of the 82 was first counted as wrong because the check did not recognise the way the tool had opened the file. We corrected the check and judged the recorded reply again.
+
+Before the six setup runs, two of eight were counted as wrong. Each time the tool had offered to remove something of the user's own and our invented user, who said yes to every question, agreed. The user now answers only what setup asks, and we ran it again from the start.
 
 Without the brain, four rules taught to Claude Code were asked for in Codex: 1 of 4 was followed, and that one could be luck, since many captions have no hashtags anyway. With the brain it was 4 of 4.
 
@@ -61,6 +63,7 @@ These are the reasons for some of the sentences in the brain.
 ## What nobody has tried
 
 - Any tool except Claude Code and Codex. Setup lines for eleven others come from their own documents.
+- Connecting, updating and disconnecting this version in Codex. The Codex results above come from a folder that was already connected.
 - macOS and Linux.
 - A brain that is really a year old, and a person who did not build it.
 - A folder that is synced between two computers.

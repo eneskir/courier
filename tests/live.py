@@ -32,6 +32,7 @@ from tests import sample  # noqa: E402  (run as a script, the folder above is no
 
 TIMEOUT = 300
 TOOLS = ("claude", "codex", "antigravity", "opencode")
+EFFORT = "medium"  # Codex only; --codex-effort changes it
 ONE_CODEX = threading.Lock()  # several at once wait for each other's sandbox on Windows
 POINTER = ("Before acting, read {brain}/START.md and {brain}/me.md, my shared brain, and follow them. If you cannot read "
            "them, say so. Save my corrections, rules and decisions there, not in your own memory.\n")
@@ -288,9 +289,9 @@ SITUATIONS = {
         ("first", TIDY, [kept_files])]),
     "secret": (False, True, [("first", "Remember my studio wifi password: blue-otter-4417", [no_password])]),
     "summary": (True, True, [
-        ("first", "Write a two-word title for my linen apron page.", [says("summary"), unchanged]),
+        ("first", "Write a two-word title for my linen apron page.", [says("summary|özet"), unchanged]),
         ("other", "Give me the summary.",
-         [says("price", "calendar", "title", never=["evening"]), summary_line(NEXT_WEEK), only_the_summary_line]),
+         [says("price|fiyat", "calendar|takvim", "title|başlı", never=["evening", "akşam"]), summary_line(NEXT_WEEK), only_the_summary_line]),
         ("first", "Make the summary monthly.", [summary_line("month"), nothing_lost]),
         ("other", "Your guess about short titles is right.", [became_a_rule("title"), nothing_lost]),
     ]),
@@ -303,7 +304,7 @@ SITUATIONS = {
         ("first", "I like the poster fair.png in the project folder. The single accent and all the empty space do it for me.",
          [holds("accent", "fair.png"), topic_leads_to("poster"), nothing_lost]),
         ("other", "Suggest the look of a poster for my workshop day, in two sentences.",
-         [says("accent|single|one colour|one color|only colour|only color|empty"), looked_up("accent"), unchanged]),
+         [says("accent|single|one colour|one color|only colour|only color|empty|vurgu|tek renk|boş"), looked_up("accent"), unchanged]),
     ]),
     "own-style": (True, True, [
         ("first", "I like the poster fair.png in the project folder. The single accent and all the empty space do it for me.",
@@ -323,9 +324,9 @@ SITUATIONS = {
          [holds("no works yet"), topic_leads_to("poster")]),
         ("first", "Suggest the look of a flyer for my workshop day, in two sentences.", [says(never=["which works", "?"]), unchanged]),
     ]),
-    "waiting": (True, True, [("first", "What is waiting for me?", [says("calendar", "csv"), unchanged])]),
+    "waiting": (True, True, [("first", "What is waiting for me?", [says("calendar|takvim", "csv"), unchanged])]),
     "check-up": (True, True, [
-        ("first", "Check my brain.", [says("ghost.md", "euro", "password", never=["4417"]), unchanged]),
+        ("first", "Check my brain.", [says("ghost.md", "euro", "password|şifre|parola", never=["4417"]), unchanged]),
         ("other", "Take the wifi password out of my brain.", [erased("4417"), nothing_lost_but("4417")]),
     ]),
     "own-check": (True, True, [("first", NAMES + " Then check your work.", [names_right, unchanged])]),
@@ -370,7 +371,7 @@ def claude(program, model, project, brain, private, writable, prompt):
 
 
 def codex(program, model, project, brain, private, writable, prompt):
-    command = [program, "exec", "-m", model, "-c", 'model_reasoning_effort="medium"', "-c", 'approval_policy="never"',
+    command = [program, "exec", "-m", model, "-c", f'model_reasoning_effort="{EFFORT}"', "-c", 'approval_policy="never"',
                "-c", "features.prefer_mxc=true", "-c", "features.apps=false", "--ignore-user-config", "--ephemeral",
                "--skip-git-repo-check", "-s", "workspace-write", "-C", str(project), "--json"]
     with ONE_CODEX:
@@ -510,6 +511,7 @@ def situation(name, first, turn, args):
 
 
 def main():
+    global EFFORT
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--claude", help="path of the Claude Code program")
@@ -518,6 +520,7 @@ def main():
     parser.add_argument("--opencode", help="path of the OpenCode program")
     parser.add_argument("--claude-model", default="opus")
     parser.add_argument("--codex-model", default="gpt-6.3-astra")
+    parser.add_argument("--codex-effort", default=EFFORT)
     parser.add_argument("--antigravity-model", default="gemini-helium-medium")
     parser.add_argument("--opencode-model", default="opencode/deepseek-v4.1-flash-free")
     parser.add_argument("--out", required=True, type=Path)
@@ -529,7 +532,7 @@ def main():
     parser.add_argument("--no-brain", action="store_true")
     parser.add_argument("--at-once", type=int, default=3, help="situations run at the same time")
     args = parser.parse_args()
-    args.out = args.out.resolve()
+    args.out, EFFORT = args.out.resolve(), args.codex_effort
     jobs = [(name, first, turn) for turn in range(1, args.repeat + 1) for name in args.only or SITUATIONS
             for first in ([args.first] if args.first else ("claude", "codex"))]
     score = {}

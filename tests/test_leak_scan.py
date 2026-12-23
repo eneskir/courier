@@ -44,6 +44,18 @@ class LeakScanTest(unittest.TestCase):
                              [(".env", 0, "credential file"), ("keys/a.pem", 0, "credential file"),
                               ("a.txt", 0, "not UTF-8")])
 
+    def test_a_picture_may_hold_nothing_else(self):
+        start, end = b"\xff\xd8\xff\xe0\x00\x10JFIF\x00" + bytes(9), b"\xff\xda\x00\x02\x01\xff\x00\x02\xff\xd9"
+        files = {"clean.jpg": start + end, "camera.jpg": start + b"\xff\xe1\x00\x08Exif\x00\x00" + end,
+                 "comment.jpg": start + b"\xff\xfe\x00\x04hi" + end, "attached.jpg": start + end + b"zip",
+                 "cut.jpg": start + end[:-2], "text.jpg": b"name", "empty.jpg": b""}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, data in files.items():
+                (root / name).write_bytes(data)
+            self.assertEqual(leak_scan.scan(root, list(files)),
+                             [(name, 0, "more than a picture") for name in files if name != "clean.jpg"])
+
 
 if __name__ == "__main__":
     unittest.main()

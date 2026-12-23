@@ -26,6 +26,40 @@ An example with an invented shop:
 
 It works where the tool can open files on your computer: in Claude Code (the **Code** tab of the Claude desktop app, or the terminal) and in Codex. The normal chat in the Claude or ChatGPT app does not read the folder.
 
+## What it can do
+
+There are no commands to learn. Some things happen while you work, the others when you say something like the sentence in the table, in any language. The last column opens the text that the tool follows, so you can read it before you set anything up.
+
+**By itself**
+
+| When | What happens | Text |
+|---|---|---|
+| You correct a tool, decide something, or say "always", "never" or "remember" | It saves that as a rule and tells you where. | [Saving](brain/SAVE.md) |
+| You give the same answer to the same question in three chats | It becomes a rule, and the tool stops asking. Small models often forget to count. | [Noticed](brain/SAVE.md#noticed) |
+| You start a task | It opens only the rules that fit this task. | [Before acting](brain/START.md#before-acting) |
+| You stop working on a project | It notes where things stand, and any of your tools can go on from there. | [Formats](brain/SAVE.md#formats) |
+| A week has passed | It offers you a summary in one line. | [Summary](brain/CARE.md#summary) |
+
+**When you say it**
+
+| Say | What happens | Text |
+|---|---|---|
+| "What do you know about me? Where did you find it?" | It lists what is saved and names the files. | [START.md](brain/START.md) |
+| "Bring back the old version of that rule." | Every changed rule is kept in a history, so you can undo a change. | [Saving](brain/SAVE.md) |
+| "Erase that for good." | It removes the line and its copies in the history. | [Saving](brain/SAVE.md) |
+| "Give me the summary." | You see what was saved since the last one and take back what is wrong. "Make the summary monthly" or "never" works too. | [Summary](brain/CARE.md#summary) |
+| "What is waiting for me?" | It lists what is next in all your projects. | [What waits for me](brain/CARE.md#what-waits-for-me) |
+| "Check my brain." | It looks for rules that contradict each other, are out of date, unclear or dangerous, and changes nothing until you say yes. | [Check-up](brain/CARE.md#check-up) |
+| "Check your work." | It compares its finished work with everything you asked for. | [Check your work](brain/CARE.md#check-your-work) |
+| "Check it hard." | A helper that did not do the work tries to prove it wrong. | [Check your work](brain/CARE.md#check-your-work) |
+| "What may you do without asking?" | You set the limits in one message. Deleting, sending, spending and publishing stay on "ask first". | [Limits](brain/CARE.md#what-you-may-do-without-asking) |
+| "I like this poster." | It saves what you like about it. Together these become your default style, unless you name another one for a project. | [Taste](brain/CARE.md#taste) |
+| "Connect my notes in C:/Users/you/Notes to my shared brain." | Notes you already have, such as an Obsidian vault, stay where they are. Your tools open the right one when a task needs it. | [Connect my notes](brain/SETUP.md#connect-my-notes) |
+| "Update my shared brain." | It shows you what is new and asks first. Your own files stay as they are. | [Update](brain/SETUP.md#update) |
+| "Disconnect my shared brain." | It takes its lines out of the tool's settings. Say it in each tool. | [Disconnect](brain/SETUP.md#disconnect) |
+
+More of these: [How it works](docs/how-it-works.md). Not sure this is the right one for you? [Compared with other projects](docs/comparison.md).
+
 ## Start
 
 Open a new chat there, in any project folder, and paste this:
@@ -52,27 +86,6 @@ Then open a new chat. Chats that were already open don't know the folder yet.
 3. Say to the tool: "Set up my shared brain: follow C:/Users/you/brain/SETUP.md", with your own folder. Both kinds of slash work.
 
 </details>
-
-## Things to say
-
-Correct a tool as usual. It saves the corrections that should apply again. You can also say:
-
-- "What do you know about me? Where did you find it?" It lists what is saved and names the files.
-- "Bring back the old version of that rule." Every changed rule is kept in a history, so you can undo a change.
-- "Erase that for good." It removes the line and its copies in the history.
-- "Give me the summary." It shows what was saved since the last one, and you take back what is wrong. It offers this every week. Say "make the summary monthly" or "never", as you like.
-- "What is waiting for me?" It lists what is next in all your projects.
-- "Check my brain." It looks for rules that contradict each other, are out of date, unclear or dangerous, and changes nothing until you say yes.
-- "What may you do without asking?" You set the limits in one message. Deleting, sending, spending and publishing stay on "ask first".
-- "I like this poster." It saves what you like about it. Together these become your default style, unless you name another one for a project.
-- "Check your work." It compares the finished work with everything you asked for. It does this only when you ask, or for the kinds of work you name.
-- "Connect my notes in C:/Users/you/Notes to my shared brain." For notes you already have, such as an Obsidian vault. They stay where they are, and your tools open the right one when a task needs it.
-- "Update my shared brain." It shows you what is new and asks first. Your own files stay as they are.
-- "Disconnect my shared brain." Say it in each tool, and delete the folder afterwards if you like.
-
-Give the same answer to the same question in three chats, and it becomes a rule, so the tool stops asking. Small models often forget to count.
-
-More of these: [How it works](docs/how-it-works.md). Not sure this is the right one for you? [Compared with other projects](docs/comparison.md).
 
 ## Does it work?
 

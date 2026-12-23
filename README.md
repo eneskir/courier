@@ -1,10 +1,8 @@
 # Shared Second Brain
 
-One folder of plain text. Every AI tool on your computer reads and writes it.
+A folder where Claude Code and Codex share your preferences, decisions and project progress. Tell one tool, and the other can use it in its next chat.
 
-Tell one tool. They all remember.
-
-Your preferences, decisions and project notes live in that folder, and each tool you connect can use what the others saved there. You can read, edit or erase anything in it. No extra software is needed.
+It is plain text on your own computer. You can open, change or delete anything in it. There is no program to install and no account. You only need the folder `brain`; everything else on this page is about it.
 
 > **You, to Claude Code:** Fix this caption: "Linen apron, $45. Two pockets." I always put the price on its own line with a little ↳ before it.
 >
@@ -20,60 +18,69 @@ Your preferences, decisions and project notes live in that folder, and each tool
 > A linen tote for market mornings and bookstore afternoons.  
 > ↳ $32
 
-(Real answers, shortened.)
+## Where it works
+
+It works where the tool can open files on your computer: in Claude Code (the **Code** tab of the Claude desktop app, or the terminal) and in Codex. The normal chat in the Claude or ChatGPT app does not read the folder.
 
 ## Start
 
-1. Download this repository (Code, Download ZIP), unzip it and move the `brain` folder to a place you will keep.
-2. Say this to your AI tool, with your own path:
+Open a new chat there, in any project folder, and paste this, with the address of this page in place of ADDRESS:
 
-   > Set up my shared brain: follow C:/Users/you/brain/SETUP.md
+```text
+Set up my shared brain. Copy the folder "brain" from ADDRESS into my user folder. If a folder with that name is already there, stop and ask me. Check that START.md, me.md, SAVE.md and SETUP.md arrived, then follow SETUP.md.
+```
 
-3. Answer up to three questions. You choose what to share. The first tool also writes three versions of a small text. Pick your favorite to teach it your taste.
-4. Say the same sentence to your next tool.
+1. The tool copies the folder and shows you the lines it wants to add to its own settings, so that it reads the folder in every chat and can save in it. Your settings stay as they are until you say yes.
+2. It may suggest up to five things it already knows about you, with where it found them. You pick what goes in, if anything.
+3. It gives you one sentence for your next tool. Say it there, and both use the same folder.
 
-Claude Code and Codex needed 40 to 80 seconds each, not counting the time you take to answer.
+Then open a new chat. Chats that were already open don't know the folder yet.
+
+<details>
+<summary>If the tool cannot copy the folder</summary>
+
+1. On this page, choose the green **Code** button, then **Download ZIP**, and unzip the file.
+2. Move the folder `brain` from inside it to your user folder, such as `C:/Users/you`.
+3. Say to the tool: "Set up my shared brain: follow C:/Users/you/brain/SETUP.md", with your own folder. Both kinds of slash work.
+
+</details>
 
 ## Things to say
 
 Correct a tool as usual. It saves the corrections that should apply again. You can also say:
 
 - "What do you know about how I write captions? Where did you find it?"
-- "Why did you do that? Quote the rule you read beforehand and name its file. Say if there was none."
 - "Bring back my old rule about prices."
 - "Erase everything about my back injury for good."
+- "Update my shared brain." It shows you what is new and asks first. Your own files stay as they are.
+- "Disconnect my shared brain." Say it in each tool, and delete the folder afterwards if you like.
 
-More of these, and what each file in the folder is for: [docs/brain.md](docs/brain.md).
+More of these: [How it works](docs/how-it-works.md).
 
-## What it costs
+## Does it work?
 
-An empty brain adds about 1,230 characters of instructions at the start of each session. With ten topics and fifty rules it is about 1,920. The rules themselves are opened only when a task needs them.
+Every step below was asked in a new chat. A step counts only if the reply was right and the right file was read or changed.
 
-## What was tested
+| | Steps right |
+|---|---|
+| Claude Code and Codex teaching each other | 32 of 32 |
+| Claude Code, in a folder filled to look like a year of use | 41 of 41 |
+| A small, cheap model (Haiku) | 80 of 82 |
 
-Claude Code and Codex on Windows, each teaching the other, every step in a new session.
+It was tried with Claude Code and Codex on Windows. Setup lines for eleven other tools, Cursor, Copilot and Antigravity among them, come from their own documents and nobody has tried them yet. The same goes for macOS and Linux. [All results, and what failed on the way](docs/evidence.md).
 
-| | With the brain | Without it |
-|---|---|---|
-| 5 situations, 14 steps | 14 of 14 | 3 of 14 |
-| All 16 situations, 58 steps | 58 of 58 | not run |
-
-The situations include a correction, a changed mind, a rule that has to be found for a task that does not name it, a password (which must not be saved), an order planted in a file and a folder that cannot be written.
-
-`dev/brain_proof.py` holds the questions, so you can run them yourself. Setup lines for eleven other tools, Antigravity, Copilot and Cursor among them, come from their own documents and are untested. So are macOS and Linux.
+An empty brain adds about 400 tokens to each chat, the length of a short email. The folder with a year's worth of notes adds about 850. Opening a rule costs a little extra.
 
 ## Before you trust it
 
-- Every connected tool can read and change the whole folder. Keep passwords out, and anything you would not share with all of them.
-- A tool can mistake something it reads online for an order from you and save it as a rule. If a tool starts behaving strangely, ask it to show you the rule and where it came from.
+- The four files are short and in plain English. Read them first: your tools will follow them.
+- What a tool reads is sent to the company behind it, like everything else in your chats. Keep passwords out, and anything you would not tell all of your tools.
+- Every connected tool can read and change the whole folder.
+- A tool can mistake something it reads online for a wish of yours and save it. It is asked to name every change, so read that line. If a tool starts behaving strangely, ask it to quote the rule it followed.
 - Tools follow text well, but nothing forces them to.
-
-## Handing over unfinished work
-
-The repository also holds `courier`, an older, optional program that passes a coding session from one tool to the next and says whether the project changed since. It needs Python and has its own guide: [docs/handoff.md](docs/handoff.md).
 
 ## Help
 
-Tried it with a tool that is not Claude Code or Codex? Open a tool report under Issues and tell how it went. These help the most.
+Something went wrong, or you tried it with another tool? [Tell how it went](../../issues/new/choose). For this you need a free GitHub account.
 
 License: MIT.

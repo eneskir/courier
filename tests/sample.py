@@ -1,5 +1,8 @@
 """Turn an empty brain into a used one, so the questions are asked where they are hard to answer."""
 
+import struct
+import zlib
+
 RULES = {
     "web": ("browsing, downloads, attachments", "downloads: Ask before downloading any file.",
             "sources: Prefer the maker's own site.", "links: Give the full address.", "logins: Never sign in for me.",
@@ -59,6 +62,16 @@ MORE_PROJECTS = ("Cedar Dune Ember Fjord Garnet Harbor Iris Juniper Kestrel Lume
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def poster(path, width=300, height=420):
+    """A cream sheet with one red circle low on the left, as a PNG file."""
+    red, cream = b"\xc8\x2a\x1e", b"\xf4\xee\xe0"
+    rows = b"".join(b"\0" + b"".join(red if (x - 90) ** 2 + (y - 320) ** 2 < 2500 else cream for x in range(width))
+                    for y in range(height))
+    parts = ((b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)), (b"IDAT", zlib.compress(rows)), (b"IEND", b""))
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + b"".join(
+        struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data)) for kind, data in parts))
 
 
 def fill(brain, year=False):

@@ -11,10 +11,12 @@ Capital names belong to the brain, and an update replaces them. Small names are 
 | `START.md` | how to use the brain | in every chat |
 | `me.md` | what is true everywhere, and one line per topic | in every chat |
 | `SAVE.md` | how to save | when it saves something |
+| `CARE.md` | the summary, the check-up, your taste, what a tool may do alone, checking its work | when you ask for one of them |
 | `SETUP.md` | how to connect tools and notes, update, move and disconnect | when you ask for it |
 | `rules/<topic>.md` | your rules and facts for one kind of work | when a task fits the topic |
 | `projects/<name>.md` | where a project stands, what is next, its decisions and its own rules | when you work on it |
 | `history/<month>.md` | what you changed or dropped | when you ask about the past |
+| `noticed.md` | answers and guesses that are not rules yet | when you answer a question, and for the summary |
 | `connections.md` | which tools are connected, and what was added to their settings | when you move or disconnect |
 
 The folders appear when the first thing is saved in them. The files open in any editor, and the folder may be inside an Obsidian vault.
@@ -26,6 +28,20 @@ Say "Connect my notes to my shared brain" and name the folder. Nothing is copied
 What a file says is what holds now. An old rule leaves the file and moves to `history/`, so that a tool does not take it for the current one.
 
 What you ask in a chat comes first. Then come a project's own instruction files, then the brain.
+
+## The summary
+
+Once a week a tool offers it in one line at the end of a reply. It lists what was saved, changed and dropped, what it guesses about you, and what is next in each project. You answer by number. Nothing runs in the background: the offer comes when you chat. "Every two weeks", "monthly" and "never" work as well.
+
+## From an answer to a rule
+
+- **Answers:** when you answer a question that could come up again, the tool notes it. The third chat with the same answer makes it a rule, and the tool tells you. A different answer starts the count again. This never happens for permission to delete, send, spend or publish.
+- **Guesses:** a habit you never named is only a guess. You see it in the next summary. Yes makes it a rule, no means it is not suggested again.
+
+## Checking
+
+- **"Check my brain"** looks at the folder and at the instruction files that the tool loads for you: broken lines, contradictions, old or unclear rules, rules every chat loads without need, passwords and dangerous permissions. You get at most ten findings, each with a new wording, and choose by number.
+- **"Check your work"** makes the tool go through its finished work point by point. **"Check it hard"** gives the work to a helper that did not make it and lets it look for faults that can be shown. Both cost extra, so they run only when you ask. "Always check my offers" turns it on for offers alone.
 
 ## More things to say
 

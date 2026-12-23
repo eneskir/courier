@@ -63,6 +63,7 @@ These are the reasons for some of the sentences in the brain.
 ## What nobody has tried
 
 - Any tool except Claude Code and Codex. Setup lines for eleven others come from their own documents.
+- Updating from GitHub. In the trial the new version came from a folder.
 - Connecting, updating and disconnecting this version in Codex. The Codex results above come from a folder that was already connected.
 - macOS and Linux.
 - A brain that is really a year old, and a person who did not build it.

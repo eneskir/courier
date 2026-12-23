@@ -14,7 +14,7 @@ The files with capital names, START.md, SAVE.md and SETUP.md, belong to the brai
 End with this sentence for the next tool, with the real path: "Set up my shared brain: follow BRAIN/SETUP.md"
 
 ## Update
-When I say "update my shared brain": get START.md, SAVE.md and SETUP.md from the folder `brain` of the repository this brain came from. Ask me for its address if you do not know it. Tell me in a few lines what changes and ask before you replace anything. If one of the three holds a rule of mine, save it in its place first, following SAVE.md. Replace only these three.
+When I say "update my shared brain": get START.md, SAVE.md and SETUP.md from the folder `brain` at the address in the last line of this file. Tell me in a few lines what changes and ask before you replace anything. If one of the three holds a rule of mine, save it in its place first, following SAVE.md. Replace only these three.
 
 ## Move
 When the folder has a new place: change the path everywhere connections.md says it was added, and in connections.md too. Name the tools whose files you could not change.
@@ -74,4 +74,4 @@ This holds from the next chat on; until then, saving here may need my approval.
 | Qwen Code | `~/.qwen/QWEN.md` |
 
 ---
-Version 0.1.0
+Version 0.1.0, from https://github.com/eneskir/shared-second-brain

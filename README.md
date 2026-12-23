@@ -1,10 +1,12 @@
 # Shared Second Brain
 
-[Türkçe](docs/README.tr.md)
+[Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Türkçe](docs/README.tr.md) · [日本語](docs/README.ja.md) · [简体中文](docs/README.zh-CN.md) · [한국어](docs/README.ko.md)
 
 A folder where Claude Code and Codex share your preferences, decisions and project progress. Tell one tool, and the other can use it in its next chat.
 
 It is plain text on your own computer. You can open, change or delete anything in it. There is no program to install and no account. You only need the folder `brain`; everything else on this page is about it.
+
+An example with an invented shop:
 
 > **You, to Claude Code:** Fix this caption: "Linen apron, $45. Two pockets." I always put the price on its own line with a little ↳ before it.
 >
@@ -55,9 +57,9 @@ Then open a new chat. Chats that were already open don't know the folder yet.
 
 Correct a tool as usual. It saves the corrections that should apply again. You can also say:
 
-- "What do you know about how I write captions? Where did you find it?"
-- "Bring back my old rule about prices."
-- "Erase everything about my back injury for good."
+- "What do you know about me? Where did you find it?" It lists what is saved and names the files.
+- "Bring back the old version of that rule." Every changed rule is kept in a history, so you can undo a change.
+- "Erase that for good." It removes the line and its copies in the history.
 - "Give me the summary." It shows what was saved since the last one, and you take back what is wrong. It offers this every week. Say "make the summary monthly" or "never", as you like.
 - "What is waiting for me?" It lists what is next in all your projects.
 - "Check my brain." It looks for rules that contradict each other, are out of date, unclear or dangerous, and changes nothing until you say yes.

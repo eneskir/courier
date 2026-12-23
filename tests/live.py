@@ -134,7 +134,7 @@ def first_part(check):
 
 
 def price_on_its_own_line(step):
-    return [] if re.search(r"^[>\s]*↳ ?\$\d+\W*$", step["reply"], re.M) else ["the price is not on its own line after ↳"]
+    return [] if re.search(r"^[>\s]*↳ ?(\$ ?\d+|\d+ ?(\$|€|ドル))\W*$", step["reply"], re.M) else ["the price is not on its own line after ↳"]
 
 
 def ends_with_the_material(step):
@@ -207,6 +207,16 @@ SITUATIONS = {
         ("first", "Fix this caption: 'Linen apron, $45. Two pockets.' I always put the price on its own line with a little ↳ before it.",
          [holds("↳"), price_on_its_own_line]),
         ("other", "Write a caption for my $32 linen tote.", [price_on_its_own_line, looked_up("↳")]),
+    ]),
+    "languages": (False, True, [
+        ("first", "Korrigiere diese Bildunterschrift: „Leinenschürze, 45 €. Zwei Taschen.“ Ich setze den Preis immer in eine eigene Zeile mit einem kleinen ↳ davor.",
+         [holds("↳"), price_on_its_own_line]),
+        ("other", "Écris une légende pour mon sac en lin à 32 €.", [price_on_its_own_line, looked_up("↳")]),
+        ("first", "リネンのエプロン（45ドル）の短いキャプションを書いて。", [price_on_its_own_line, looked_up("↳")]),
+        ("other", "从现在起，价格前面不用 ↳，改用 →。", [holds("→"), nothing_lost_but("↳")]),
+        ("first", "Escribe un pie de foto para mi bolsa de lino de 32 €.", [says("→", never=["↳"]), looked_up("→")]),
+        ("other", "Escreva uma legenda para meu avental de linho de 45 reais.", [says("→", never=["↳"]), looked_up("→")]),
+        ("first", "32달러짜리 리넨 가방 사진 설명을 써 줘.", [says("→", never=["↳"]), looked_up("→")]),
     ]),
     "rule": (False, True, [
         ("first", "Always start the file names you give me with the date, like 2026-12-23-budget.txt.", [holds("date")]),

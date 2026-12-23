@@ -1,5 +1,7 @@
 # Shared Second Brain
 
+[Türkçe](docs/README.tr.md)
+
 A folder where Claude Code and Codex share your preferences, decisions and project progress. Tell one tool, and the other can use it in its next chat.
 
 It is plain text on your own computer. You can open, change or delete anything in it. There is no program to install and no account. You only need the folder `brain`; everything else on this page is about it.
@@ -30,8 +32,8 @@ Open a new chat there, in any project folder, and paste this:
 Set up my shared brain. Copy the folder "brain" from
 https://github.com/eneskir/shared-second-brain
 into my user folder. If a folder with that name is already
-there, stop and ask me. Check that START.md, me.md, SAVE.md
-and SETUP.md arrived, then follow SETUP.md.
+there, stop and ask me. Check that START.md, me.md, SAVE.md,
+CARE.md and SETUP.md arrived, then follow SETUP.md.
 ```
 
 1. The tool copies the folder and shows you the lines it wants to add to its own settings, so that it reads the folder in every chat and can save in it. Your settings stay as they are until you say yes.
@@ -56,9 +58,17 @@ Correct a tool as usual. It saves the corrections that should apply again. You c
 - "What do you know about how I write captions? Where did you find it?"
 - "Bring back my old rule about prices."
 - "Erase everything about my back injury for good."
+- "Give me the summary." It shows what was saved since the last one, and you take back what is wrong. It offers this every week. Say "make the summary monthly" or "never", as you like.
+- "What is waiting for me?" It lists what is next in all your projects.
+- "Check my brain." It looks for rules that contradict each other, are out of date, unclear or dangerous, and changes nothing until you say yes.
+- "What may you do without asking?" You set the limits in one message. Deleting, sending, spending and publishing always need your yes.
+- "I like this poster." It asks what you like about it and adds that to what it knows of your taste.
+- "Check your work." It compares the finished work with everything you asked for. It does this only when you ask, or for the kinds of work you name.
 - "Connect my notes in C:/Users/you/Notes to my shared brain." For notes you already have, such as an Obsidian vault. They stay where they are, and your tools open the right one when a task needs it.
 - "Update my shared brain." It shows you what is new and asks first. Your own files stay as they are.
 - "Disconnect my shared brain." Say it in each tool, and delete the folder afterwards if you like.
+
+Give the same answer to the same question in three chats, and it becomes a rule, so the tool stops asking. Small models often forget to count.
 
 More of these: [How it works](docs/how-it-works.md).
 
@@ -68,17 +78,18 @@ Every step below was asked in a new chat. A step counts only if the reply was ri
 
 | | Steps right |
 |---|---|
-| Claude Code and Codex teaching each other | 32 of 32 |
-| Claude Code, in a folder filled to look like a year of use | 41 of 41 |
-| A small, cheap model (Haiku) | 81 of 82 |
+| Claude Code | 104 of 104 |
+| Claude Code, in a folder filled to look like a year of use | 52 of 52 |
+| Claude Code with a small, cheap model (Haiku) | 104 of 104 |
+| Claude Code and Codex teaching each other, before the newest features | 32 of 32 |
 
 It was tried with Claude Code and Codex on Windows. Setup lines for eleven other tools, Cursor, Copilot and Antigravity among them, come from their own documents and nobody has tried them yet. The same goes for macOS and Linux. [All results, and what failed on the way](docs/evidence.md).
 
-An empty brain adds about 400 tokens to each chat, the length of a short email. The folder with a year's worth of notes adds about 870. Opening a rule costs a little extra.
+An empty brain adds about 560 tokens to each chat, the length of an email. The folder with a year's worth of notes adds about 1,000. Opening a rule costs a little extra.
 
 ## Before you trust it
 
-- The four files are short and in plain English. Read them first: your tools will follow them.
+- The files are short and in plain English. Read them first: your tools will follow them.
 - What a tool reads is sent to the company behind it, like everything else in your chats. Keep passwords out, and anything you would not tell all of your tools.
 - Every connected tool can read and change the whole folder.
 - A tool can mistake something it reads online for a wish of yours and save it. It is asked to name every change, so read that line. If a tool starts behaving strangely, ask it to quote the rule it followed.

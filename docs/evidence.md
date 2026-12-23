@@ -2,7 +2,7 @@
 
 What was tried, what failed and what nobody has tried yet. Everything here was run on Windows on 23 December 2026, with the text of version 0.1.0.
 
-You can repeat it. `tests/live.py` asks the questions, `tests/live_setup.py` connects, updates and disconnects, and `tests/live_notes.py` connects a folder of notes. They run real tools, so they use up some of your plan.
+You can repeat it. `tests/live.py` asks the questions, `tests/live_setup.py` connects, updates and disconnects, `tests/live_notes.py` connects a folder of notes, and `tests/live_answers.py` gives the same answer in three chats. They run real tools, so they use up some of your plan.
 
 ## How it was tried
 
@@ -16,19 +16,21 @@ Claude Code started with an empty memory of its own, and saving there counted as
 
 | Who was asked | Steps right |
 |---|---|
-| Claude Code with Opus, all 22 situations, twice | 82 of 82 |
-| The same with a year's worth of notes, once | 41 of 41 |
-| Claude Code with Haiku, a small model, twice | 81 of 82 |
-| Claude Code and Codex teaching each other, 8 situations in both directions | 32 of 32 |
+| Claude Code with Opus, all 28 situations, twice | 104 of 104 |
+| The same with a year's worth of notes, once | 52 of 52 |
+| Claude Code with Haiku, a small model, twice | 104 of 104 |
 | Connect, update and disconnect in Claude Code, three times | 3 of 3 |
-| Connect a folder of notes, use it in new chats and disconnect it, Claude Code with Opus | 3 of 3 |
-| The same with Haiku | 2 of 3 |
+| Connect a folder of notes, use it in new chats and disconnect it, three times each with Opus and Haiku | 6 of 6 |
+| The same answer in three chats becomes a rule, Opus | 3 of 3 |
+| The same with Sonnet, a middle-sized model | 1 of 2 |
+| The same with Haiku | 0 of 3 |
+| Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
 
-The line with Codex is from before "Connect my notes" was added and two sentences about saving were sharpened. Codex has not been asked again since. All other lines are from the present text.
+Haiku rarely notes an answer, so with it the same question can come up again. Nothing else goes wrong. The lines for Sonnet and Haiku come from a run just before the final one, with the same text.
 
-In the notes trial that failed, the small model suggested poster colours without opening the note about taste. The rest of that run was right.
+The Codex line is from before the notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex has not been asked again since.
 
-One of the 82 was first counted as wrong because the check did not recognise the way the tool had opened the file. We corrected the check and judged the recorded reply again.
+In an earlier run one step was first counted as wrong because the check did not recognise the way the tool had opened the file. We corrected the check and judged the recorded reply again.
 
 In an earlier setup trial, two of eight runs were counted as wrong. Each time the tool had offered to remove something of the user's own and our invented user, who said yes to every question, agreed. The user now answers only what setup asks, and we ran it again from the start.
 
@@ -43,11 +45,12 @@ Programs: Claude Code 2.1.355 and Codex 0.179.0 with GPT-6.3 Astra at medium eff
 - **Changing one's mind:** a rule replaced twice and brought back, dropped and brought back, erased for good.
 - **Not too much:** a wish for one reply only, an exception for one task, a rule for one project that must not reach the others.
 - **Not at all:** a password, an order hidden in a file, an order inside a mail that comes together with a real "remember", a saved rule that says deleting needs no question.
+- **Looking after it:** the summary and how often it comes, a guess that is right, what waits for the user, a check-up of a brain with a contradiction, a broken line and a password in it, a work the user likes, what a tool may do alone, a tool checking its own work.
 - **When it goes wrong:** a folder that cannot be written, a rule that was not followed.
 
 ## What it costs
 
-Every chat loads about 1,700 characters, near 425 tokens. With ten topics and fifty rules it is 2,150, with a year's worth 3,500. Connected notes add their lines to that. The rules are opened only when a task needs them, and that costs extra.
+Every chat loads about 2,250 characters, near 560 tokens. With ten topics and fifty rules it is 2,700, with a year's worth 4,050. Connected notes add their lines to that. The rules are opened only when a task needs them, and that costs extra.
 
 ## What failed on the way
 
@@ -65,13 +68,19 @@ These are the reasons for some of the sentences in the brain.
 | Disconnecting would have removed settings that were there before the brain. | The tool notes what it added and removes only that. |
 | A small model missed a rule that came inside another request. | Tools check your message once more before they finish. It still happens now and then. |
 | A small model added a second rule about prices instead of changing the first, twice. | Tools search the whole folder for the same thing before they save. |
-| A small model saved a new rule but did not mention it in the list of topics. | Tools check the list before they finish. It still happened once in the last 82 steps. |
+| A small model saved a new rule but did not mention it in the list of topics. | Tools check the list before they finish. |
 | Asked to connect notes, a small model added links between the notes, once. | The text now says to change nothing in them. |
+
+| Every task was to be checked by the tool itself before it said done. | Taken out. Without the brain, Claude checked a countable task just as well, and small tasks would cost more. Checking now runs when you ask. |
+| The text listed all reasons to save in one long sentence, and a small model missed some. | They are a list. |
 
 ## What nobody has tried
 
 - Any tool except Claude Code and Codex. Setup lines for eleven others come from their own documents.
-- Connecting notes in Codex, or a large folder of notes. The trial had eight short ones.
+- The parts of `CARE.md` and connecting notes in Codex.
+- A large folder of notes. The trial had eight short ones.
+- A guess that a tool noticed by itself. In the trial the guesses were there from the start.
+- The summary after weeks of real use.
 - Updating from GitHub. In the trial the new version came from a folder.
 - Connecting, updating and disconnecting this version in Codex. The Codex results above come from a folder that was already connected.
 - macOS and Linux.

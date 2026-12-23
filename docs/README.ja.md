@@ -58,4 +58,4 @@ Speak Japanese with me.
 - ツールが、ネットで読んだことをあなたの希望と取り違えて保存することがあります。変更は毎回知らせるように指示してあるので、その行を読んでください。様子がおかしいときは、どのルールに従ったのかを聞いてください。
 - ツールは文章によく従いますが、強制する仕組みはありません。
 
-Windows の Claude Code と Codex で試し、Antigravity でも一部を試しました（21 ステップ中 20 が正解）。新しい機能は、今のところ Claude Code だけで試しています。ほかのツールの設定行は、それぞれの公式文書によるものです。それらのツールと macOS、Linux はまだ試していません。すべての結果は [Evidence](evidence.md)（英語）、ほかのプロジェクトとの違いは [Comparison](comparison.md)（英語）にあります。
+Windows の Claude Code と Codex で試し、Antigravity でも一部を試しました（21 ステップ中 20 が正解）。新しい機能は、主に Claude Code で試し、Codex でも一度試しました。ほかのツールの設定行は、それぞれの公式文書によるものです。それらのツールと macOS、Linux はまだ試していません。すべての結果は [Evidence](evidence.md)（英語）、ほかのプロジェクトとの違いは [Comparison](comparison.md)（英語）にあります。

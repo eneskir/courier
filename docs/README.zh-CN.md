@@ -58,4 +58,4 @@ Speak Simplified Chinese with me.
 - 工具可能把网上读到的东西误当成你的要求并保存下来。我们要求它每次改动都告诉你，请留意那一行。如果它表现异常，就问它依据的是哪条规则。
 - 工具通常会照文字去做，但没有任何机制强制它们这样做。
 
-已在 Windows 上用 Claude Code 和 Codex 试过，也用 Antigravity 试过一部分（21 步中 20 步正确）；最新的功能目前只在 Claude Code 上试过。其他工具的设置内容来自它们自己的文档。这些工具以及 macOS 和 Linux 我们还没有试过。全部结果见 [Evidence](evidence.md)（英文），与其他项目的区别见 [Comparison](comparison.md)（英文）。
+已在 Windows 上用 Claude Code 和 Codex 试过，也用 Antigravity 试过一部分（21 步中 20 步正确）；最新的功能主要在 Claude Code 上试过，在 Codex 上试过一次。其他工具的设置内容来自它们自己的文档。这些工具以及 macOS 和 Linux 我们还没有试过。全部结果见 [Evidence](evidence.md)（英文），与其他项目的区别见 [Comparison](comparison.md)（英文）。

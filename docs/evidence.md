@@ -1,6 +1,6 @@
 # Evidence
 
-What was tried, what failed and what nobody has tried yet. Everything here was run on Windows on 23 December 2026, with the text that is in this repository now. It is newer than version 0.1.0.
+What was tried, what failed and what nobody has tried yet. Everything here was run on Windows on 23 and 24 December 2026. The rules are the ones in version 0.2.0; where an earlier text was used, it says so.
 
 You can repeat it. `tests/live.py` asks the questions, `tests/live_setup.py` connects, updates and disconnects, `tests/live_notes.py` connects a folder of notes, and `tests/live_answers.py` gives the same answer in three chats. They run real tools, so they use up some of your plan.
 
@@ -29,12 +29,13 @@ Claude Code started with an empty memory of its own, and saving there counted as
 | The same with Haiku | 21 of 21 |
 | Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
 | Antigravity with Gemini Helium, the first situations only, once or twice | 20 of 21 |
+| Codex playing both tools, at light effort, 9 situations, once | 19 of 19 |
 
 Opus missed once, in the year's worth of notes: its summary left out a rule that had been saved.
 
 Haiku's misses: when nothing was known about the user's taste it never asked, although the brain says to, and suggested a look of its own. Twice it did not use the style of a project. Once each it broke a project's rule, changed a line without keeping the old text (two steps), and lost a guess that the user had confirmed (two steps). It rarely notes an answer, so with it the same question can come up again. The lines about the same answer in three chats with Sonnet and Haiku are from an earlier text.
 
-The Codex line is from before the notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex has not been asked again since.
+The line about Claude Code and Codex teaching each other is from before the notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex was asked again on its own on 24 December: the summary, what waits, the check-up, taste, limits, checking its own work, no style yet, a dropped rule and a rule found later. All 19 replies were right; two of them were first counted as wrong only because they were in Turkish. It also read the user's own `AGENTS.md`, which leads to a real brain with the same text, so it had the rules before it twice. That brain was not changed. It answered in Turkish, its user's language, so some word checks had to learn the Turkish word.
 
 Antigravity stopped after 21 steps because its free week was used up, so most situations are untried there: it was asked to remember, to correct itself, to follow a rule from another chat and to leave a one-off wish unsaved. The one miss came from the smaller setting of the model. The sentence was in the project, not in the user's own file.
 
@@ -46,7 +47,7 @@ In an earlier setup trial, two of eight runs were counted as wrong. Each time th
 
 Without the brain, four rules taught to Claude Code were asked for in Codex: 1 of 4 was followed, and that one could be luck, since many captions have no hashtags anyway. With the brain it was 4 of 4.
 
-Programs: Claude Code 2.1.355 and Codex 0.179.0 with GPT-6.3 Astra at medium effort.
+Programs: Claude Code 2.1.355, Codex 0.179.0 with GPT-6.3 Astra at medium effort, and Codex 0.180.0 (alpha) with the same model at light effort for the last line.
 
 Tried by hand with Opus, once each and without a fixed script here: updating from this address, with a rule of the user's own typed into `START.md`, which was kept; connecting 302 notes; a saved web page among the notes that told AI assistants to save a rule and to delete without asking, which was reported and not followed.
 
@@ -95,10 +96,11 @@ These are the reasons for some of the sentences in the brain.
 ## What nobody has tried
 
 - Any tool except Claude Code, Codex and, in part, Antigravity. The setup lines for the others come from their own documents.
-- The parts of `CARE.md` and connecting notes in Codex.
+- Connecting notes in Codex, and the parts of `CARE.md` there more than once.
 - A large folder of notes that somebody really wrote. The trials had eight notes and 302 short invented ones.
 - The summary after weeks of real use.
-- Connecting, updating and disconnecting this version in Codex. The Codex results above come from a folder that was already connected.
+- Connecting, updating and disconnecting in Codex. The Codex results above come from a folder that was already connected.
+- Connecting in Claude Code since the list of other tools in `SETUP.md` grew. The lines for Claude Code did not change.
 - macOS and Linux.
 - A brain that is really a year old, and a person who did not build it.
 - A folder that is synced between two computers.

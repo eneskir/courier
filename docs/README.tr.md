@@ -58,4 +58,4 @@ Sonra yeni bir sohbet aç. Önceden açık olan sohbetler klasörü henüz bilme
 - Araç, internette okuduğu bir şeyi senin isteğin sanıp kaydedebilir. Her kaydı sana söylemesi istenir, o satırı oku. Tuhaf davranırsa hangi kurala uyduğunu sor.
 - Araçlar metne iyi uyar ama onları zorlayan bir şey yoktur.
 
-Windows'ta Claude Code ve Codex ile, kısmen de Antigravity ile denendi (21 adımın 20'si doğru). En yeni özellikler şimdilik yalnız Claude Code ile denendi. Öteki araçların kurulum satırları kendi belgelerinden geliyor. O araçları, macOS'u ve Linux'u henüz denemedik. Bütün sonuçlar: [Evidence](evidence.md) (İngilizce). Benzer projelerle farkı: [Comparison](comparison.md) (İngilizce).
+Windows'ta Claude Code ve Codex ile, kısmen de Antigravity ile denendi (21 adımın 20'si doğru). En yeni özellikler çoğunlukla Claude Code ile, bir kez de Codex ile denendi. Öteki araçların kurulum satırları kendi belgelerinden geliyor. O araçları, macOS'u ve Linux'u henüz denemedik. Bütün sonuçlar: [Evidence](evidence.md) (İngilizce). Benzer projelerle farkı: [Comparison](comparison.md) (İngilizce).

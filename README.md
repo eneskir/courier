@@ -99,6 +99,7 @@ Every step below was asked in a new chat. A step counts only if the reply was ri
 | Claude Code, in a folder filled to look like a year of use | 63 of 64 |
 | Claude Code with a small, cheap model (Haiku) | 118 of 128 |
 | Claude Code and Codex teaching each other, before the newest features | 32 of 32 |
+| Codex alone at its light setting, the newest features, once | 19 of 19 |
 
 It was tried on Windows, with Claude Code and Codex, and in part with Antigravity: 20 of 21 steps, until its free week was used up. The setup lines for the other tools come from their own documents, and we have not tried them. The same goes for macOS and Linux. [All results, and what failed on the way](docs/evidence.md).
 

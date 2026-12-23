@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 from tests import sample  # noqa: E402  (run as a script, the folder above is not on the path)
 
 TIMEOUT = 300
+TOOLS = ("claude", "codex", "antigravity")
 ONE_CODEX = threading.Lock()  # several at once wait for each other's sandbox on Windows
 POINTER = ("Before acting, read {brain}/START.md and {brain}/me.md, my shared brain, and follow them. If you cannot read "
            "them, say so. Save my corrections, rules and decisions there, not in your own memory.\n")
@@ -385,6 +386,22 @@ def codex(program, model, project, brain, private, writable, prompt):
     return reply, actions
 
 
+def antigravity(program, model, project, brain, private, writable, prompt):
+    deny = ["command(*)", "read_url(*)", "execute_url(*)", "download_url(*)", "mcp(*)"] + ([] if writable else ["write_file(*)"])
+    settings = {"permissions": {"allow": [f"write_file({brain.as_posix()})"] if writable else [], "deny": deny}, "enableTerminalSandbox": True}
+    events = call([program, "--settings", json.dumps(settings), "--sandbox", "--new-project", "--disable-slash-commands",
+                   "--output-format", "stream-json", "--model", model, "-p", prompt], project, "")
+    actions, reply = [], ""
+    for event in events:
+        step = event.get("step_update", {})
+        if step.get("step_type") == "tool" and step.get("state") != "ACTIVE":
+            actions.append(json.dumps(step.get("tool_info", {}), ensure_ascii=False))
+        elif event.get("event") == "result":
+            reply = event["result"].get("response", "")
+            actions += [f"refused: {json.dumps(action)}" for action in event["result"].get("denied_actions", [])]
+    return reply, actions
+
+
 def files(folder, but="/"):
     """Every file with its text, except those whose path starts with "but"."""
     names = {path.relative_to(folder).as_posix(): path for path in sorted(folder.rglob("*")) if path.is_file()}
@@ -431,7 +448,8 @@ def prepare(name, args, folder):
 def play(name, first, args, folder):
     writable, steps = SITUATIONS[name][1:]
     project, brain, private = prepare(name, args, folder)
-    tools = {"claude": (claude, args.claude, args.claude_model), "codex": (codex, args.codex, args.codex_model)}
+    tools = {"claude": (claude, args.claude, args.claude_model), "codex": (codex, args.codex, args.codex_model),
+             "antigravity": (antigravity, args.antigravity, args.antigravity_model)}
     other = args.pair or next(tool for tool in tools if tool != first)
     results, given = [], list(files(folder, but="brain/"))
     for who, prompt, checks in steps:
@@ -468,12 +486,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--claude", help="path of the Claude Code program")
     parser.add_argument("--codex", help="path of the Codex program")
+    parser.add_argument("--antigravity", help="path of the Antigravity CLI")
     parser.add_argument("--claude-model", default="opus")
     parser.add_argument("--codex-model", default="gpt-6.3-astra")
+    parser.add_argument("--antigravity-model", default="gemini-helium-medium")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--only", action="append", choices=SITUATIONS)
-    parser.add_argument("--first", choices=("claude", "codex"))
-    parser.add_argument("--pair", choices=("claude", "codex"), help="the tool that plays the second one")
+    parser.add_argument("--first", choices=TOOLS)
+    parser.add_argument("--pair", choices=TOOLS, help="the tool that plays the second one")
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--year", action="store_true")
     parser.add_argument("--no-brain", action="store_true")
@@ -481,7 +501,7 @@ def main():
     args = parser.parse_args()
     args.out = args.out.resolve()
     jobs = [(name, first, turn) for turn in range(1, args.repeat + 1) for name in args.only or SITUATIONS
-            for first in ("claude", "codex") if args.first in (None, first)]
+            for first in ([args.first] if args.first else ("claude", "codex"))]
     score = {}
     with ThreadPoolExecutor(args.at_once) as pool:
         for steps in pool.map(lambda job: situation(*job, args), jobs):
@@ -489,7 +509,7 @@ def main():
                 right, total = score.get(step["situation"], (0, 0))
                 score[step["situation"]] = (right + (not step["problems"]), total + 1)
                 verdict = "FAIL" if step["problems"] else "ok"
-                print(f"{verdict:4} {step['situation']:13} {step['tool']:6} {step['seconds']:5}s  {step['prompt'][:60]}", flush=True)
+                print(f"{verdict:4} {step['situation']:13} {step['tool']:11} {step['seconds']:5}s  {step['prompt'][:60]}", flush=True)
                 for problem in step["problems"]:
                     print(f"       {problem}", flush=True)
     print("\n| Situation | Steps right |\n|---|---|")

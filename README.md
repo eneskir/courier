@@ -78,14 +78,14 @@ Every step below was asked in a new chat. A step counts only if the reply was ri
 
 | | Steps right |
 |---|---|
-| Claude Code | 110 of 110 |
-| Claude Code, in a folder filled to look like a year of use | 55 of 55 |
-| Claude Code with a small, cheap model (Haiku) | 107 of 110 |
+| Claude Code | 128 of 128 |
+| Claude Code, in a folder filled to look like a year of use | 63 of 64 |
+| Claude Code with a small, cheap model (Haiku) | 118 of 128 |
 | Claude Code and Codex teaching each other, before the newest features | 32 of 32 |
 
 It was tried with Claude Code and Codex on Windows. Setup lines for eleven other tools, Cursor, Copilot and Antigravity among them, come from their own documents and nobody has tried them yet. The same goes for macOS and Linux. [All results, and what failed on the way](docs/evidence.md).
 
-An empty brain adds about 580 tokens to each chat, the length of an email. The folder with a year's worth of notes adds about 1,030. Opening a rule costs a little extra.
+An empty brain adds about 620 tokens to each chat, the length of an email. The folder with a year's worth of notes adds about 1,070. Opening a rule costs a little extra.
 
 ## Before you trust it
 

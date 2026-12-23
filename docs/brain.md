@@ -1,20 +1,8 @@
 # The brain folder
 
-One folder of plain text that every AI tool on your computer reads and writes: your rules, your decisions, where your projects stand. Correct one tool and the others know it too. There is nothing extra to install, and it opens in any editor, Obsidian included.
+What each file in the brain folder is for, and what to know before you rely on it. To set it up, follow the [README](../README.md).
 
-Tried with Claude Code and Codex on Windows, in both directions (`dev/brain_proof.py` holds the questions). The other tools are set up from their own documents and were not tried.
-
-## Set it up
-
-1. Download this repository (Code, Download ZIP), unzip it and move its `brain` folder to a place you will keep, such as `C:/Users/you/brain`. Inside an Obsidian vault is fine.
-2. Say this to your AI tool, with your own path:
-
-   > Set up my shared brain: follow C:/Users/you/brain/SETUP.md
-
-3. Answer its questions. It connects itself, suggests a few rules it already knows about you, and learns one thing about your taste from the version you pick. You choose what is saved.
-4. Open a new chat, so the tool reads the brain. Then say the same sentence to your next tool.
-
-`brain/SETUP.md` lists what each tool needs, so you can also do it by hand.
+`brain/SETUP.md` lists what each tool needs, so you can also connect a tool by hand. The folder opens in any editor, and it may be inside an Obsidian vault. A chat that was open during the setup does not have the brain yet; open a new one.
 
 A chat app that cannot read your files (ChatGPT, Claude or Gemini on the web) cannot use the folder. Ask a connected tool for a card instead (see below).
 

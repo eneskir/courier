@@ -1,6 +1,6 @@
 # Reference
 
-How each command behaves, in detail. To set it up and hand off a first project, see the [README](../README.md). Where a command below starts with `python -m shared_brain`, `python <checkout>/run.py` does the same from any folder.
+How each command behaves, in detail. To set it up and hand off a first project, see [handoff.md](handoff.md). Where a command below starts with `python -m shared_brain`, `python <checkout>/run.py` does the same from any folder.
 
 ## Commands
 

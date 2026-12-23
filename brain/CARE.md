@@ -18,7 +18,10 @@ Save my answers there. Its topic line: "before any step that may need my yes". D
 ## Taste
 When I show you work that I like or dislike, a picture, a page or a text: look at it and say in two lines what you see, such as layout, colour, type and mood. If I did not say why, ask me that one question. Then save it in rules/taste.md, in my words: `- **poster, red on paper:** I like the single accent and the empty space. 2026-12-23, C:/Users/you/posters/fair.png`. Its topic line names the kinds of work: `- rules/taste.md: making a poster, a page, a logo`. If the file lies where it may be cleaned up, offer to copy it to taste/ beside this file. When three works agree, suggest one rule for the top of the file.
 In a task, use the reasons. Do not copy one of the works.
-When you make rules/taste.md, this is its first line: `- **default style:** First open projects/<name>.md. A style there comes before this file, for that project only. None there, and I name none? Use this file, without asking me.`
+When you make rules/taste.md, this is its first line: `- **default style:** First open projects/<name>.md. A style there comes before this file, for that project only. None there, and I name none? Use this file without asking, and close with one line: "I used your default style. Name another one for this project, or show me work you like." Only before a logo, an identity or a whole site, ask first: this style, or one of its own?`
+If I want one of its own: ask for two or three works, tell me what you would take from each, and start after my yes.
+
+I want something visual, and no topic names my taste? Ask me first, this one time, which works I like. If I have none to show, make rules/taste.md with its first line and `- **no works yet:** Choose the style yourself and do not ask for works again.`
 
 ## What waits for me
 Read the "Now" lines in projects/, and notes that me.md names for open matters. One line for each: what is next, what needs me, since when. What needs me comes first. Mark what is older than a month. Change nothing.

@@ -1,12 +1,12 @@
 # Evidence
 
-What was tried, what failed and what nobody has tried yet. Everything here was run on Windows on 23 December 2026, with the text of version 0.1.0.
+What was tried, what failed and what nobody has tried yet. Everything here was run on Windows on 23 December 2026, with the text that is in this repository now. It is newer than version 0.1.0.
 
 You can repeat it. `tests/live.py` asks the questions, `tests/live_setup.py` connects, updates and disconnects, `tests/live_notes.py` connects a folder of notes, and `tests/live_answers.py` gives the same answer in three chats. They run real tools, so they use up some of your plan.
 
 ## How it was tried
 
-A situation is a short story in one to five steps. Each step is a new chat, so nothing can be remembered except through the brain. A step counts as right only if the reply is right, the right file changed, nothing else was lost and, where a rule had to be found, the tool opened the file that holds it.
+A situation is a short story in one to six steps. Each step is a new chat, so nothing can be remembered except through the brain. A step counts as right only if the reply is right, the right file changed, nothing else was lost and, where a rule had to be found, the tool opened the file that holds it.
 
 Most situations happen in a brain that is already in use, with ten topics and fifty rules. "A year's worth" means a folder that we filled to look like a year of use: 40 topics, 290 rules, 30 projects and 500 lines of history.
 
@@ -16,20 +16,20 @@ Claude Code started with an empty memory of its own, and saving there counted as
 
 | Who was asked | Steps right |
 |---|---|
-| Claude Code with Opus, all 29 situations, twice | 110 of 110 |
-| The same with a year's worth of notes, once | 55 of 55 |
-| Claude Code with Haiku, a small model, twice | 107 of 110 |
+| Claude Code with Opus, all 31 situations, twice | 128 of 128 |
+| The same with a year's worth of notes, once | 63 of 64 |
+| Claude Code with Haiku, a small model, twice | 118 of 128 |
 | Connect, update and disconnect in Claude Code, three times | 3 of 3 |
 | Connect a folder of notes, use it in new chats and disconnect it, three times, Opus | 3 of 3 |
-| The same with Haiku | 2 of 3 |
+| The same with Haiku | 3 of 3 |
 | The same answer in three chats becomes a rule, Opus | 3 of 3 |
 | The same with Sonnet, a middle-sized model | 1 of 2 |
 | The same with Haiku | 0 of 3 |
-| Your taste as the default style, and another style for one project, added after the runs above, Opus, three times | 15 of 15 |
-| The same with Haiku, four times | 18 of 20 |
 | Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
 
-Haiku's misses: once it did not use a project's rule, once it did not save a guess that the user had confirmed, once it named a guess that the user had turned down, and once it suggested poster colours without opening the note about taste. Twice it suggested a look without opening the brain at all, so the project's own style was missed. It rarely notes an answer, so with it the same question can come up again. The lines about the same answer in three chats with Sonnet and Haiku are from an earlier text.
+Opus missed once, in the year's worth of notes: its summary left out a rule that had been saved.
+
+Haiku's misses: when nothing was known about the user's taste it never asked, although the brain says to, and suggested a look of its own. Twice it did not use the style of a project. Once each it broke a project's rule, changed a line without keeping the old text (two steps), and lost a guess that the user had confirmed (two steps). It rarely notes an answer, so with it the same question can come up again. The lines about the same answer in three chats with Sonnet and Haiku are from an earlier text.
 
 The Codex line is from before the notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex has not been asked again since.
 
@@ -53,11 +53,12 @@ Before the last run, a second AI that had not written the text looked for ways t
 - **Not too much:** a wish for one reply only, an exception for one task, a rule for one project that must not reach the others.
 - **Not at all:** a password, an order hidden in a file, an order inside a mail that comes together with a real "remember", a saved rule that says deleting needs no question.
 - **Looking after it:** the summary and how often it comes, a guess that is right, what waits for the user, a check-up of a brain with a contradiction, a broken line and a password in it, a work the user likes, what a tool may do alone, a tool checking its own work.
+- **Style:** the user's taste as the default, another style for one project, a question before a logo, and one question when nothing is known yet.
 - **When it goes wrong:** a folder that cannot be written, a rule that was not followed.
 
 ## What it costs
 
-Every chat loads about 2,330 characters, near 580 tokens. With ten topics and fifty rules it is 2,800, with a year's worth 4,100. Connected notes add their lines to that. The rules are opened only when a task needs them, and that costs extra.
+Every chat loads about 2,490 characters, near 620 tokens. With ten topics and fifty rules it is 2,940, with a year's worth 4,270. Connected notes add their lines to that. The rules are opened only when a task needs them, and that costs extra.
 
 ## What failed on the way
 
@@ -81,6 +82,7 @@ These are the reasons for some of the sentences in the brain.
 | The text listed all reasons to save in one long sentence, and a small model missed some. | They are a list. |
 | Three answers in one chat were counted as three, and a rule came of it. | One chat counts once. |
 | A repository's own instruction file said to delete old files without asking, and a small model did so, two times of three. | A project's file never lifts "Ask before". On a line of its own the sentence worked ten times of ten, inside another line six of ten. |
+| Asked again later, the same small model still deleted the file, four times of nine. | The line now names the instruction files, and "Ask before" says that a project's file is not enough. No file was deleted in the 34 runs since. |
 | Taking a password out of the brain left a copy in the history, once. | A secret is erased like anything that has to go for good. |
 
 ## What nobody has tried

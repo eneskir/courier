@@ -10,7 +10,7 @@ from tests import live, sample
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAIN = ROOT / "brain"
-NEW, USED, YEAR = 2_350, 2_800, 4_150  # characters loaded in every chat; docs/evidence.md says so too
+NEW, USED, YEAR = 2_500, 2_950, 4_300  # characters loaded in every chat; docs/evidence.md says so too
 
 
 class BrainTest(unittest.TestCase):
@@ -38,7 +38,7 @@ class BrainTest(unittest.TestCase):
         self.assertLessEqual(len(re.search(r"Topic line in me\.md: `(.*?)`", self.save)[1]), limit)
 
     def test_every_file_named_without_a_placeholder_exists(self):
-        named = {"noticed.md"} ^ set(re.findall(r"\b[A-Za-z]+\.md\b", re.sub(r"\S*[/<]\S*", "", self.start + self.me + self.save)))
+        named = {"noticed.md"} ^ set(re.findall(r"\b[A-Za-z]+\.md\b", re.sub(r"\S*[/<]\S*", "", self.start + self.me + self.save))) - {"CLAUDE.md", "AGENTS.md"}
         self.assertTrue({"SAVE.md", "SETUP.md", "me.md"} <= named)
         self.assertEqual([name for name in named if not (BRAIN / name).is_file()], [])
 

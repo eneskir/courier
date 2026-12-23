@@ -16,7 +16,7 @@ All of them are free and under the MIT license.
 ## What is different here
 
 - **Nothing runs.** The others come with scripts, plugins or commands. This is five short text files that your tools read. You can read all of it in a few minutes.
-- **It is small.** An empty brain adds about 580 tokens to a chat.
+- **It is small.** An empty brain adds about 620 tokens to a chat.
 - **You just talk.** There are no commands to learn.
 - **The results are public**, with what failed: [evidence](evidence.md).
 

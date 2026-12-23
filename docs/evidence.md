@@ -28,12 +28,15 @@ Claude Code started with an empty memory of its own, and saving there counted as
 | One rule taught in German, used in French and Japanese, changed in Chinese, used in Spanish, Portuguese and Korean, three times, Opus | 21 of 21 |
 | The same with Haiku | 21 of 21 |
 | Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
+| Antigravity with Gemini Helium, the first situations only, once or twice | 20 of 21 |
 
 Opus missed once, in the year's worth of notes: its summary left out a rule that had been saved.
 
 Haiku's misses: when nothing was known about the user's taste it never asked, although the brain says to, and suggested a look of its own. Twice it did not use the style of a project. Once each it broke a project's rule, changed a line without keeping the old text (two steps), and lost a guess that the user had confirmed (two steps). It rarely notes an answer, so with it the same question can come up again. The lines about the same answer in three chats with Sonnet and Haiku are from an earlier text.
 
 The Codex line is from before the notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex has not been asked again since.
+
+Antigravity stopped after 21 steps because its free week was used up, so most situations are untried there: it was asked to remember, to correct itself, to follow a rule from another chat and to leave a one-off wish unsaved. The one miss came from the smaller setting of the model. The sentence was in the project, not in the user's own file.
 
 In an earlier run one step was first counted as wrong because the check did not recognise the way the tool had opened the file. We corrected the check and judged the recorded reply again.
 
@@ -91,7 +94,7 @@ These are the reasons for some of the sentences in the brain.
 
 ## What nobody has tried
 
-- Any tool except Claude Code and Codex. Setup lines for eleven others come from their own documents.
+- Any tool except Claude Code, Codex and, in part, Antigravity. The setup lines for the others come from their own documents.
 - The parts of `CARE.md` and connecting notes in Codex.
 - A large folder of notes that somebody really wrote. The trials had eight notes and 302 short invented ones.
 - The summary after weeks of real use.

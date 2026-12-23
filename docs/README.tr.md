@@ -33,7 +33,7 @@ Aracı her zamanki gibi düzelt, tekrar gerekecek düzeltmeleri kendisi kaydeder
 - «Bana özeti ver.» Son özetten beri ne kaydedildiğini gösterir, yanlış olanı geri alırsın. Her hafta kendisi önerir. «Özet ayda bir olsun» ya da «özet hiç olmasın» diyebilirsin.
 - «Beni ne bekliyor?» Bütün projelerinde sırada ne olduğunu listeler.
 - «Beynimi denetle.» Çelişen, eskimiş, belirsiz ve tehlikeli satırları bulur, sen onaylamadan hiçbirini değiştirmez.
-- «Sormadan neleri yapabilirsin?» Sınırlarını tek mesajda belirlersin. Silme, gönderme, harcama ve yayınlama her zaman sorulur.
+- «Sormadan neleri yapabilirsin?» Sınırlarını tek mesajda belirlersin. Silme, gönderme, harcama ve yayınlama «önce sor» olarak kalır.
 - «Bu afişi beğendim.» Neyi beğendiğini sorar ve görsel zevkine ekler.
 - «İşini denetle.» Biten işi istediklerinle tek tek karşılaştırır. Sen istemeden yapmaz.
 - «C:/Users/you/Notes klasöründeki notlarımı ortak beynime bağla.» Obsidian kasan gibi, zaten var olan notlar içindir. Notlar yerinde kalır.
@@ -44,8 +44,9 @@ Aynı soruya üç ayrı sohbette aynı cevabı verirsen araç bunu kural yapar v
 ## Güvenmeden önce
 
 - Klasördeki dosyalar kısadır. Araçların onlara uyacağı için önce kendin oku.
-- Aracın okuduğu her şey, sohbetlerin gibi, o aracın şirketine gider. Şifre yazma.
+- Aracın okuduğu her şey, sohbetlerin gibi, o aracın şirketine gider. Şifre yazma, bütün araçlarına söylemeyeceğin bir şeyi de yazma.
 - Bağlı her araç klasörün tamamını okuyabilir ve değiştirebilir.
+- Araç, internette okuduğu bir şeyi senin isteğin sanıp kaydedebilir. Her kaydı sana söylemesi istenir, o satırı oku. Tuhaf davranırsa hangi kurala uyduğunu sor.
 - Araçlar metne iyi uyar ama onları zorlayan bir şey yoktur.
 
 Windows'ta Claude Code ve Codex ile denendi, en yeni özellikler şimdilik yalnız Claude Code ile. macOS, Linux ve öteki araçlar henüz denenmedi. Bütün sonuçlar: [Evidence](evidence.md) (İngilizce).

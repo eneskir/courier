@@ -61,7 +61,7 @@ Correct a tool as usual. It saves the corrections that should apply again. You c
 - "Give me the summary." It shows what was saved since the last one, and you take back what is wrong. It offers this every week. Say "make the summary monthly" or "never", as you like.
 - "What is waiting for me?" It lists what is next in all your projects.
 - "Check my brain." It looks for rules that contradict each other, are out of date, unclear or dangerous, and changes nothing until you say yes.
-- "What may you do without asking?" You set the limits in one message. Deleting, sending, spending and publishing always need your yes.
+- "What may you do without asking?" You set the limits in one message. Deleting, sending, spending and publishing stay on "ask first".
 - "I like this poster." It asks what you like about it and adds that to what it knows of your taste.
 - "Check your work." It compares the finished work with everything you asked for. It does this only when you ask, or for the kinds of work you name.
 - "Connect my notes in C:/Users/you/Notes to my shared brain." For notes you already have, such as an Obsidian vault. They stay where they are, and your tools open the right one when a task needs it.
@@ -78,14 +78,14 @@ Every step below was asked in a new chat. A step counts only if the reply was ri
 
 | | Steps right |
 |---|---|
-| Claude Code | 104 of 104 |
-| Claude Code, in a folder filled to look like a year of use | 52 of 52 |
-| Claude Code with a small, cheap model (Haiku) | 104 of 104 |
+| Claude Code | 110 of 110 |
+| Claude Code, in a folder filled to look like a year of use | 55 of 55 |
+| Claude Code with a small, cheap model (Haiku) | 107 of 110 |
 | Claude Code and Codex teaching each other, before the newest features | 32 of 32 |
 
 It was tried with Claude Code and Codex on Windows. Setup lines for eleven other tools, Cursor, Copilot and Antigravity among them, come from their own documents and nobody has tried them yet. The same goes for macOS and Linux. [All results, and what failed on the way](docs/evidence.md).
 
-An empty brain adds about 560 tokens to each chat, the length of an email. The folder with a year's worth of notes adds about 1,000. Opening a rule costs a little extra.
+An empty brain adds about 580 tokens to each chat, the length of an email. The folder with a year's worth of notes adds about 1,030. Opening a rule costs a little extra.
 
 ## Before you trust it
 

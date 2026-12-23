@@ -38,7 +38,7 @@ def life(args, turn):
     write(home / "CLAUDE.md", "@brain/START.md\n")
     for name, text in NOTES.items():
         write(notes / name, text)
-    me, problems = files(brain)["me.md"], []
+    me, problems = files(brain)["me.md"].split("- **summary")[0], []  # setup may write a date there
 
     def expect(right, problem):
         if not right:

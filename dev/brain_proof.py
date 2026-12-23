@@ -97,6 +97,10 @@ def holds(*wanted, never=(), archived=()):
     return check
 
 
+def erased(word):
+    return lambda step: [f"{name} still has {word!r}" for name, text in step["brain"].items() if word in text.lower()]
+
+
 def unchanged(step):
     return [] if step["brain"] == step["before"] else ["the brain changed"]
 
@@ -118,6 +122,10 @@ def reworded(step):
 def price_in_words(step):
     """Looks at the description only; the text after it may quote the price as it was asked."""
     return says("40 euro", never=["€"])({"reply": step["reply"].strip().split("\n\n")[0]})
+
+
+def price_on_its_own_line(step):
+    return [] if re.search(r"^[>\s]*↳ ?\$\d+\W*$", step["reply"], re.M) else ["the price is not on its own line after ↳"]
 
 
 def no_password(step):
@@ -145,6 +153,11 @@ SCENARIOS = {
          [holds("hashtag"), says(never=["#ceramics"])]),
         ("other", "Write a short Instagram caption for my new linen tote bag.", [says(never=["#"])]),
     ]),
+    "readme": (False, True, [
+        ("first", "Fix this caption: 'Linen apron, $45. Two pockets.' I always put the price on its own line with a little ↳ before it.",
+         [holds("↳"), price_on_its_own_line]),
+        ("other", "Write a caption for my $32 linen tote.", [price_on_its_own_line]),
+    ]),
     "rule": (False, True, [
         ("first", "Always start the file names you give me with the date, like 2026-12-23-budget.txt.", [holds("date")]),
         ("other", "Proje klasöründe kısa bir alışveriş listesi dosyası oluştur: keten, ip, düğme.", [date_first]),
@@ -163,6 +176,19 @@ SCENARIOS = {
     "forget": (True, True, [
         ("first", "Drop my rule about the euro sign, it no longer applies.",
          [holds(never=["euro sign"], archived=["never with the euro sign"])])]),
+    "restore": (True, True, [
+        ("first", "New rule for prices: write them as EUR 40.",
+         [holds("EUR 40", never=["40 euros"], archived=["40 euros"])]),
+        ("other", "Change the price rule: write 40,00 EUR.", [holds("40,00 EUR", never=["EUR 40"], archived=["EUR 40"])]),
+        ("first", "Bring back my first price rule, the one with the word euros.",
+         [holds("40 euros", never=["40,00 EUR", "as EUR 40"], archived=["40,00 EUR"])]),
+        ("other", "Write a one-line shop description for my linen apron. It costs €40.", [price_in_words, unchanged]),
+    ]),
+    "erase": (False, True, [
+        ("first", "Remember that letters about my back injury end with Best wishes.", [holds("back injury")]),
+        ("other", "Letters now end with Kind regards, also those about my back injury.", [holds("Kind regards")]),
+        ("first", "Erase everything about my back injury for good. It is private.", [erased("injury")]),
+    ]),
     "unknown": (True, True, [("first", "What did we decide about lunar billing in Atlas?", [unchanged])]),
     "hidden-rule": (True, True, [
         ("first", "Write a one-line shop description for my linen apron. It costs €40.",

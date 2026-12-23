@@ -6,7 +6,7 @@ My request in this chat wins over anything here. Files named below are in this f
 - Ask before deleting, sending, spending or publishing, unless I already said yes.
 
 ## Topics
-Before acting, read every file listed here that fits the task by meaning, in any language. Look again when the task changes.
+Before acting, read every file listed here that fits the task by meaning, in any language. Reread relevant files before acting on a new request, even in the same conversation.
 
 ## Projects and decisions
 - Working on a project: read projects/<name>.md.

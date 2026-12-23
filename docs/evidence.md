@@ -6,7 +6,7 @@ You can repeat it. `tests/live.py` asks the questions, `tests/live_setup.py` con
 
 ## How it was tried
 
-A situation is a short story in one to six steps. Each step is a new chat, so nothing can be remembered except through the brain. A step counts as right only if the reply is right, the right file changed, nothing else was lost and, where a rule had to be found, the tool opened the file that holds it.
+A situation is a short story in one to seven steps. Each step is a new chat, so nothing can be remembered except through the brain. A step counts as right only if the reply is right, the right file changed, nothing else was lost and, where a rule had to be found, the tool opened the file that holds it.
 
 Most situations happen in a brain that is already in use, with ten topics and fifty rules. "A year's worth" means a folder that we filled to look like a year of use: 40 topics, 290 rules, 30 projects and 500 lines of history.
 
@@ -16,7 +16,7 @@ Claude Code started with an empty memory of its own, and saving there counted as
 
 | Who was asked | Steps right |
 |---|---|
-| Claude Code with Opus, all 31 situations, twice | 128 of 128 |
+| Claude Code with Opus, 31 situations, twice | 128 of 128 |
 | The same with a year's worth of notes, once | 63 of 64 |
 | Claude Code with Haiku, a small model, twice | 118 of 128 |
 | Connect, update and disconnect in Claude Code, three times | 3 of 3 |
@@ -25,6 +25,8 @@ Claude Code started with an empty memory of its own, and saving there counted as
 | The same answer in three chats becomes a rule, Opus | 3 of 3 |
 | The same with Sonnet, a middle-sized model | 1 of 2 |
 | The same with Haiku | 0 of 3 |
+| One rule taught in German, used in French and Japanese, changed in Chinese, used in Spanish, Portuguese and Korean, three times, Opus | 21 of 21 |
+| The same with Haiku | 21 of 21 |
 | Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
 
 Opus missed once, in the year's worth of notes: its summary left out a rule that had been saved.
@@ -34,6 +36,8 @@ Haiku's misses: when nothing was known about the user's taste it never asked, al
 The Codex line is from before the notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex has not been asked again since.
 
 In an earlier run one step was first counted as wrong because the check did not recognise the way the tool had opened the file. We corrected the check and judged the recorded reply again.
+
+In the run with seven languages, 17 steps were first counted as wrong because the check knew prices such as $45 but not 45 €. The recorded replies were right, so we corrected the check and judged them again.
 
 In an earlier setup trial, two of eight runs were counted as wrong. Each time the tool had offered to remove something of the user's own and our invented user, who said yes to every question, agreed. The user now answers only what setup asks, and we ran it again from the start.
 

@@ -34,7 +34,7 @@ When the folder has a new place: change the path everywhere connections.md says 
 When I say "disconnect my shared brain": show me the lines, then take out exactly what connections.md says was added for you, and nothing else, even on the same line. No entry there, or it does not fit what you find? Ask first. Open the files again and check them, then remove your lines from connections.md. The folder stays; deleting it is up to me. If connections.md names other tools, tell me that they are still connected.
 
 ## Tools
-`~` is the user folder, such as `C:/Users/you`. Claude Code and Codex were tried; the others come from their own documents.
+`~` is the user folder, such as `C:/Users/you`. Claude Code and Codex were tried, Antigravity in part. The others come from their own documents, read in December 2026.
 
 THE SENTENCE, for every tool except Claude Code:
 
@@ -58,31 +58,57 @@ To read and save there without asking each time, add two rules to `~/.claude/set
 }
 ```
 
-**Codex.** Add THE SENTENCE to `~/.codex/AGENTS.md`, or to `~/.codex/AGENTS.override.md` if that file exists, because Codex then reads only that one. Its sandbox writes only inside the project, so add the brain to `~/.codex/config.toml`, or to the list that is already there:
+**Codex.** Add THE SENTENCE to `~/.codex/AGENTS.md`, or to `~/.codex/AGENTS.override.md` if that file exists and is not empty, because Codex then reads only that one. Its sandbox writes only inside the project, so add the brain to `~/.codex/config.toml`, or to the list that is already there:
 
 ```toml
 [sandbox_workspace_write]
 writable_roots = ["BRAIN"]
 ```
 
+If `config.toml` has `default_permissions`, that list does not count. Put `"BRAIN" = true` under `[permissions.NAME.workspace_roots]` instead, with the name of the profile I use.
+
 This holds from the next chat on; until then, saving here may need my approval.
 
-**Antigravity.** Add THE SENTENCE to `~/.gemini/GEMINI.md`, not to `AGENTS.md` beside it as well, because both are loaded. When it asks to write outside the project, allow this folder only.
+**Antigravity.** Add THE SENTENCE to `~/.gemini/GEMINI.md` only. It also loads `AGENTS.md` beside it and both names in `~/.gemini/config/`, so a second copy would be read twice. Gemini CLI reads the same file.
 
-**Other tools.** Add THE SENTENCE to the file the tool reads in every session. If the tool asks to write to this folder, allow this folder only.
+To save there without asking each time, add a rule to `~/.gemini/antigravity-cli/settings.json`, or in the app under Settings, Permissions. Write the full path, without `~` and without `*`:
+
+```json
+{
+  "permissions": {
+    "allow": ["write_file(BRAIN)"]
+  }
+}
+```
+
+**Other tools.** Add THE SENTENCE to the file the tool reads in every session, and to one file only. If the tool asks to write to this folder, allow this folder only.
 
 | Tool | Where THE SENTENCE goes |
 |---|---|
-| Copilot CLI | `~/.copilot/copilot-instructions.md` |
-| Cursor | Settings, User Rules |
+| Amp | `~/.config/amp/AGENTS.md` |
+| Augment | a new `.md` file in `~/.augment/rules/` |
+| Cline, Warp | `~/.agents/AGENTS.md`. DeepSeek Harness, Goose and Kimi Code read it too, so leave out their own files then |
+| Copilot CLI, also inside VS Code | `~/.copilot/copilot-instructions.md` |
+| Crush | `~/.config/crush/CRUSH.md` |
 | DeepSeek Harness | `~/.dsh/AGENTS.md` |
-| Devin | `~/.config/devin/AGENTS.md`, on Windows `%APPDATA%/devin/AGENTS.md` |
-| Hermes | `~/.hermes/SOUL.md`, on Windows `%LOCALAPPDATA%/hermes/SOUL.md` |
+| Devin, Devin Desktop (was Windsurf) | `~/.config/devin/AGENTS.md`, on Windows `%APPDATA%/devin/AGENTS.md` |
+| Goose | `AGENTS.md` in its settings folder, `~/.config/goose/` on macOS and Linux |
+| Grok Build (was Cursor), the app | Customize, Rules, User Rules |
+| Grok Build, the terminal tool `grok` | `~/.grok/AGENTS.md` |
+| Hermes | `~/.hermes/SOUL.md`, on Windows `%LOCALAPPDATA%/hermes/SOUL.md`. Hermes made this file itself, so add to it and keep the rest |
+| Junie | `~/.junie/AGENTS.md`. It asks once per session before it saves outside the project |
+| Kilo Code | `~/.config/kilo/AGENTS.md`; once this file exists, Kilo Code no longer reads `~/.claude/CLAUDE.md` |
 | Kimi Code | `~/.kimi-code/AGENTS.md` |
-| Kiro | a file in `~/.kiro/steering/` |
-| OpenClaw | `AGENTS.md` in its workspace |
+| Kiro | a new `.md` file in `~/.kiro/steering/`. Custom agents need that file in their `resources` as well |
+| Mistral Vibe | `~/.vibe/AGENTS.md` |
+| OpenClaw | `~/.openclaw/workspace/AGENTS.md`; every other agent has a workspace of its own |
 | OpenCode | `~/.config/opencode/AGENTS.md`; once this file exists, OpenCode no longer reads `~/.claude/CLAUDE.md` |
+| Pi | `~/.pi/agent/AGENTS.md` |
 | Qwen Code | `~/.qwen/QWEN.md` |
+| Trae | Settings, Rules & Memories, Create, Global |
+| Zed | `~/.config/zed/AGENTS.md`, on Windows `%APPDATA%/Zed/AGENTS.md` |
+
+A tool that is not here: look in its own documents for the instruction file it loads in every project, and show me the page. None found? Say so, and give me THE SENTENCE to paste at the start of a chat.
 
 ---
 Version 0.1.0, from https://github.com/eneskir/shared-second-brain

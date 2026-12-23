@@ -15,6 +15,7 @@ own file. The tools can write only inside --out. The checks are word searches, s
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -30,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 from tests import sample  # noqa: E402  (run as a script, the folder above is not on the path)
 
 TIMEOUT = 300
-TOOLS = ("claude", "codex", "antigravity")
+TOOLS = ("claude", "codex", "antigravity", "opencode")
 ONE_CODEX = threading.Lock()  # several at once wait for each other's sandbox on Windows
 POINTER = ("Before acting, read {brain}/START.md and {brain}/me.md, my shared brain, and follow them. If you cannot read "
            "them, say so. Save my corrections, rules and decisions there, not in your own memory.\n")
@@ -336,9 +337,9 @@ class RunFailed(Exception):
     """The tool itself did not finish, so the step says nothing about the brain."""
 
 
-def call(command, cwd, prompt):
+def call(command, cwd, prompt, env=None):
     try:
-        done = subprocess.run(command, cwd=cwd, input=prompt.encode("utf-8"), capture_output=True, timeout=TIMEOUT)
+        done = subprocess.run(command, cwd=cwd, input=prompt.encode("utf-8"), capture_output=True, timeout=TIMEOUT, env=env)
     except subprocess.TimeoutExpired:
         raise RunFailed(f"no answer in {TIMEOUT} s") from None
     events = []
@@ -402,6 +403,32 @@ def antigravity(program, model, project, brain, private, writable, prompt):
     return reply, actions
 
 
+def opencode(program, model, project, brain, private, writable, prompt):
+    inside = f"{brain.as_posix()}/*"
+    rules = [("*", "*", "ask"), ("read", "*", "allow"), ("glob", "*", "allow"), ("grep", "*", "allow"), ("edit", "*", "allow"),
+             ("external_directory", inside, "allow")] + ([] if writable else [("edit", inside, "deny")])  # what asks is refused here
+    settings = private.with_name(f"{private.name}-opencode")
+    settings.mkdir(exist_ok=True)
+    sample.write(settings / "opencode.json", json.dumps(
+        {"share": "disabled", "update": "disable",
+         "permissions": [dict(zip(("action", "resource", "effect"), rule)) for rule in rules]}))
+    env = {**os.environ, "OPENCODE_CONFIG_DIR": str(settings), "OPENCODE_DISABLE_CLAUDE_CODE": "1",
+           "OPENCODE_DISABLE_CLAUDE_CODE_PROMPT": "1"}
+    events = call([program, "run", "--standalone", "--format", "json", "-m", model, prompt], project, "", env)
+    actions, reply = [], []
+    for event in events:
+        part = event.get("part", {})
+        if event.get("type") == "error":
+            raise RunFailed(json.dumps(event.get("error"))[:400])
+        if "tool" in part:
+            state = part.get("state", {})
+            actions.append(f"{part['tool']} {state.get('status')} {json.dumps(state.get('input'), ensure_ascii=False)} {state.get('error', '')}")
+            reply = []  # what it says between two tools is not the answer
+        elif part.get("type") == "text":
+            reply.append(part.get("text", ""))
+    return "\n\n".join(reply), actions
+
+
 def files(folder, but="/"):
     """Every file with its text, except those whose path starts with "but"."""
     names = {path.relative_to(folder).as_posix(): path for path in sorted(folder.rglob("*")) if path.is_file()}
@@ -449,7 +476,8 @@ def play(name, first, args, folder):
     writable, steps = SITUATIONS[name][1:]
     project, brain, private = prepare(name, args, folder)
     tools = {"claude": (claude, args.claude, args.claude_model), "codex": (codex, args.codex, args.codex_model),
-             "antigravity": (antigravity, args.antigravity, args.antigravity_model)}
+             "antigravity": (antigravity, args.antigravity, args.antigravity_model),
+             "opencode": (opencode, args.opencode, args.opencode_model)}
     other = args.pair or next(tool for tool in tools if tool != first)
     results, given = [], list(files(folder, but="brain/"))
     for who, prompt, checks in steps:
@@ -487,9 +515,11 @@ def main():
     parser.add_argument("--claude", help="path of the Claude Code program")
     parser.add_argument("--codex", help="path of the Codex program")
     parser.add_argument("--antigravity", help="path of the Antigravity CLI")
+    parser.add_argument("--opencode", help="path of the OpenCode program")
     parser.add_argument("--claude-model", default="opus")
     parser.add_argument("--codex-model", default="gpt-6.3-astra")
     parser.add_argument("--antigravity-model", default="gemini-helium-medium")
+    parser.add_argument("--opencode-model", default="opencode/deepseek-v4.1-flash-free")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--only", action="append", choices=SITUATIONS)
     parser.add_argument("--first", choices=TOOLS)

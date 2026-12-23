@@ -2,7 +2,7 @@
 
 [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Türkçe](docs/README.tr.md) · [日本語](docs/README.ja.md) · [简体中文](docs/README.zh-CN.md) · [한국어](docs/README.ko.md)
 
-A folder where Claude Code and Codex share your preferences, decisions and project progress. Tell one tool, and the other can use it in its next chat.
+One folder where all your AI tools share your preferences, decisions and project progress. Tell one tool, and the others can use it in their next chat.
 
 It is plain text on your own computer. You can open, change or delete anything in it. There is no program to install and no account. You only need the folder `brain`; everything else on this page is about it.
 
@@ -24,7 +24,7 @@ An example with an invented shop:
 
 ## Where it works
 
-It works where the tool can open files on your computer: in Claude Code (the **Code** tab of the Claude desktop app, or the terminal) and in Codex. The normal chat in the Claude or ChatGPT app does not read the folder.
+It works in any AI tool that can open files on your computer and has a place for your own instructions. That is Claude Code (the **Code** tab of the Claude desktop app, or the terminal), Codex, Antigravity, Copilot, Cursor (now Grok Build), OpenCode and [about twenty more](brain/SETUP.md#tools). The normal chat in the Claude, ChatGPT or Gemini app does not read the folder.
 
 ## What it can do
 
@@ -98,7 +98,7 @@ Every step below was asked in a new chat. A step counts only if the reply was ri
 | Claude Code with a small, cheap model (Haiku) | 118 of 128 |
 | Claude Code and Codex teaching each other, before the newest features | 32 of 32 |
 
-It was tried with Claude Code and Codex on Windows. Setup lines for eleven other tools, Cursor, Copilot and Antigravity among them, come from their own documents and nobody has tried them yet. The same goes for macOS and Linux. [All results, and what failed on the way](docs/evidence.md).
+It was tried on Windows, with Claude Code and Codex, and in part with Antigravity: 20 of 21 steps, until its free week was used up. The setup lines for the other tools come from their own documents, and we have not tried them. The same goes for macOS and Linux. [All results, and what failed on the way](docs/evidence.md).
 
 An empty brain adds about 620 tokens to each chat, the length of an email. The folder with a year's worth of notes adds about 1,070. Opening a rule costs a little extra.
 

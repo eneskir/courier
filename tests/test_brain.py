@@ -10,7 +10,7 @@ from tests import live, sample
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAIN = ROOT / "brain"
-NEW, USED, YEAR = 2_250, 2_700, 4_050  # characters loaded in every chat; docs/evidence.md says so too
+NEW, USED, YEAR = 2_350, 2_800, 4_150  # characters loaded in every chat; docs/evidence.md says so too
 
 
 class BrainTest(unittest.TestCase):

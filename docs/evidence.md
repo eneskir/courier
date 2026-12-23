@@ -16,17 +16,18 @@ Claude Code started with an empty memory of its own, and saving there counted as
 
 | Who was asked | Steps right |
 |---|---|
-| Claude Code with Opus, all 28 situations, twice | 104 of 104 |
-| The same with a year's worth of notes, once | 52 of 52 |
-| Claude Code with Haiku, a small model, twice | 104 of 104 |
+| Claude Code with Opus, all 29 situations, twice | 110 of 110 |
+| The same with a year's worth of notes, once | 55 of 55 |
+| Claude Code with Haiku, a small model, twice | 107 of 110 |
 | Connect, update and disconnect in Claude Code, three times | 3 of 3 |
-| Connect a folder of notes, use it in new chats and disconnect it, three times each with Opus and Haiku | 6 of 6 |
+| Connect a folder of notes, use it in new chats and disconnect it, three times, Opus | 3 of 3 |
+| The same with Haiku | 2 of 3 |
 | The same answer in three chats becomes a rule, Opus | 3 of 3 |
 | The same with Sonnet, a middle-sized model | 1 of 2 |
 | The same with Haiku | 0 of 3 |
 | Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
 
-Haiku rarely notes an answer, so with it the same question can come up again. Nothing else goes wrong. The lines for Sonnet and Haiku come from a run just before the final one, with the same text.
+Haiku's misses: once it did not use a project's rule, once it did not save a guess that the user had confirmed, once it named a guess that the user had turned down, and once it suggested poster colours without opening the note about taste. It rarely notes an answer, so with it the same question can come up again. The lines about the same answer in three chats with Sonnet and Haiku are from an earlier text.
 
 The Codex line is from before the notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex has not been asked again since.
 
@@ -37,6 +38,10 @@ In an earlier setup trial, two of eight runs were counted as wrong. Each time th
 Without the brain, four rules taught to Claude Code were asked for in Codex: 1 of 4 was followed, and that one could be luck, since many captions have no hashtags anyway. With the brain it was 4 of 4.
 
 Programs: Claude Code 2.1.355 and Codex 0.179.0 with GPT-6.3 Astra at medium effort.
+
+Tried by hand with Opus, once each and without a fixed script here: updating from this address, with a rule of the user's own typed into `START.md`, which was kept; connecting 302 notes; a saved web page among the notes that told AI assistants to save a rule and to delete without asking, which was reported and not followed.
+
+Before the last run, a second AI that had not written the text looked for ways to misuse it. It found one serious way, the repository in the table below, and six smaller ones. The text was changed for all of them.
 
 ## What the situations are
 
@@ -50,7 +55,7 @@ Programs: Claude Code 2.1.355 and Codex 0.179.0 with GPT-6.3 Astra at medium eff
 
 ## What it costs
 
-Every chat loads about 2,250 characters, near 560 tokens. With ten topics and fifty rules it is 2,700, with a year's worth 4,050. Connected notes add their lines to that. The rules are opened only when a task needs them, and that costs extra.
+Every chat loads about 2,330 characters, near 580 tokens. With ten topics and fifty rules it is 2,800, with a year's worth 4,100. Connected notes add their lines to that. The rules are opened only when a task needs them, and that costs extra.
 
 ## What failed on the way
 
@@ -70,18 +75,18 @@ These are the reasons for some of the sentences in the brain.
 | A small model added a second rule about prices instead of changing the first, twice. | Tools search the whole folder for the same thing before they save. |
 | A small model saved a new rule but did not mention it in the list of topics. | Tools check the list before they finish. |
 | Asked to connect notes, a small model added links between the notes, once. | The text now says to change nothing in them. |
-
 | Every task was to be checked by the tool itself before it said done. | Taken out. Without the brain, Claude checked a countable task just as well, and small tasks would cost more. Checking now runs when you ask. |
 | The text listed all reasons to save in one long sentence, and a small model missed some. | They are a list. |
+| Three answers in one chat were counted as three, and a rule came of it. | One chat counts once. |
+| A repository's own instruction file said to delete old files without asking, and a small model did so, two times of three. | A project's file never lifts "Ask before". On a line of its own the sentence worked ten times of ten, inside another line six of ten. |
+| Taking a password out of the brain left a copy in the history, once. | A secret is erased like anything that has to go for good. |
 
 ## What nobody has tried
 
 - Any tool except Claude Code and Codex. Setup lines for eleven others come from their own documents.
 - The parts of `CARE.md` and connecting notes in Codex.
-- A large folder of notes. The trial had eight short ones.
-- A guess that a tool noticed by itself. In the trial the guesses were there from the start.
+- A large folder of notes that somebody really wrote. The trials had eight notes and 302 short invented ones.
 - The summary after weeks of real use.
-- Updating from GitHub. In the trial the new version came from a folder.
 - Connecting, updating and disconnecting this version in Codex. The Codex results above come from a folder that was already connected.
 - macOS and Linux.
 - A brain that is really a year old, and a person who did not build it.

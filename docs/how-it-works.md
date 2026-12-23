@@ -35,7 +35,7 @@ Once a week a tool offers it in one line at the end of a reply. It lists what wa
 
 ## From an answer to a rule
 
-- **Answers:** when you answer a question that could come up again, the tool notes it. The third chat with the same answer makes it a rule, and the tool tells you. A different answer starts the count again. This never happens for permission to delete, send, spend or publish.
+- **Answers:** when you answer a question that could come up again, the tool notes it. The third chat with the same answer makes it a rule, and the tool tells you. A different answer starts the count again. All your answers in one chat count once. This never happens for permission, such as to delete, send, install or change settings.
 - **Guesses:** a habit you never named is only a guess. You see it in the next summary. Yes makes it a rule, no means it is not suggested again.
 
 ## Checking

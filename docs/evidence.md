@@ -25,9 +25,11 @@ Claude Code started with an empty memory of its own, and saving there counted as
 | The same answer in three chats becomes a rule, Opus | 3 of 3 |
 | The same with Sonnet, a middle-sized model | 1 of 2 |
 | The same with Haiku | 0 of 3 |
+| Your taste as the default style, and another style for one project, added after the runs above, Opus, three times | 15 of 15 |
+| The same with Haiku, four times | 18 of 20 |
 | Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
 
-Haiku's misses: once it did not use a project's rule, once it did not save a guess that the user had confirmed, once it named a guess that the user had turned down, and once it suggested poster colours without opening the note about taste. It rarely notes an answer, so with it the same question can come up again. The lines about the same answer in three chats with Sonnet and Haiku are from an earlier text.
+Haiku's misses: once it did not use a project's rule, once it did not save a guess that the user had confirmed, once it named a guess that the user had turned down, and once it suggested poster colours without opening the note about taste. Twice it suggested a look without opening the brain at all, so the project's own style was missed. It rarely notes an answer, so with it the same question can come up again. The lines about the same answer in three chats with Sonnet and Haiku are from an earlier text.
 
 The Codex line is from before the notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex has not been asked again since.
 

@@ -18,6 +18,7 @@ Save my answers there. Its topic line: "before any step that may need my yes". D
 ## Taste
 When I show you work that I like or dislike, a picture, a page or a text: look at it and say in two lines what you see, such as layout, colour, type and mood. If I did not say why, ask me that one question. Then save it in rules/taste.md, in my words: `- **poster, red on paper:** I like the single accent and the empty space. 2026-12-23, C:/Users/you/posters/fair.png`. Its topic line names the kinds of work: `- rules/taste.md: making a poster, a page, a logo`. If the file lies where it may be cleaned up, offer to copy it to taste/ beside this file. When three works agree, suggest one rule for the top of the file.
 In a task, use the reasons. Do not copy one of the works.
+When you make rules/taste.md, this is its first line: `- **default style:** First open projects/<name>.md. A style there comes before this file, for that project only. None there, and I name none? Use this file, without asking me.`
 
 ## What waits for me
 Read the "Now" lines in projects/, and notes that me.md names for open matters. One line for each: what is next, what needs me, since when. What needs me comes first. Mark what is older than a month. Change nothing.

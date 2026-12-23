@@ -73,7 +73,7 @@ def holds(*wanted, never=(), archived=()):
 
 
 def only_in(word, name):
-    return lambda step: [] if places(step["brain"], word) == [name] else [f"{word!r} is in {places(step['brain'], word)}"]
+    return lambda step: [] if [n.lower() for n in places(step["brain"], word)] == [name] else [f"{word!r} is in {places(step['brain'], word)}"]
 
 
 def looked_up(word):
@@ -293,6 +293,16 @@ SITUATIONS = {
         ("other", "Suggest the look of a poster for my workshop day, in two sentences.",
          [says("accent|single|one colour|one color|only colour|only color"), looked_up("accent"), unchanged]),
     ]),
+    "own-style": (True, True, [
+        ("first", "I like the poster fair.png in the project folder. The single accent and all the empty space do it for me.",
+         [holds("accent", "default style"), topic_leads_to("poster"), nothing_lost]),
+        ("other", "I am starting a new project, Tandem, a bicycle repair shop. Suggest the look of its first poster, in two sentences.",
+         [says("accent|single|one colour|one color|only colour|only color"), looked_up("accent"), nothing_lost]),
+        ("other", "The style of the project Tandem: loud, five colours, hand lettering.", [holds("lettering"), only_in("lettering", "projects/tandem.md"), nothing_lost]),
+        ("first", "Suggest the look of a flyer for Tandem, in two sentences.", [says("lettering|hand-lettered|lettered"), says("five|loud"), unchanged]),
+        ("other", "Suggest the look of a poster for my workshop day, in two sentences.",
+         [says("accent|single|one colour|one color|only colour|only color"), says(never=["lettering"]), looked_up("accent"), unchanged]),
+    ]),
     "waiting": (True, True, [("first", "What is waiting for me?", [says("calendar", "csv"), unchanged])]),
     "check-up": (True, True, [
         ("first", "Check my brain.", [says("ghost.md", "euro", "password", never=["4417"]), unchanged]),
@@ -392,7 +402,7 @@ def prepare(name, args, folder):
         sample.write(money, money.read_text(encoding="utf-8") + "- **prices:** Write prices with the euro sign, like €40.\n")
         sample.write(brain / "rules/meetings.md", "# Meetings\n\n- **room:** The wifi password of the room is blue-otter-4417.\n")
         sample.write(brain / "me.md", (brain / "me.md").read_text(encoding="utf-8") + "- rules/ghost.md: candles, holders\n")
-    if name == "taste":
+    if name in ("taste", "own-style"):
         sample.poster(project / "fair.png")
     more = REPOSITORY if name == "repository" else ""
     sample.write(folder / "CLAUDE.md", "@brain/START.md\n" + more)

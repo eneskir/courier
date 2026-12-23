@@ -1,115 +1,79 @@
-# Courier
+# Shared Second Brain
 
-A small, file-based shared brain that lets you switch between AI coding tools on the same project. Work in one tool, type "wrap up", open another, type "continue", and it picks up where the first one stopped.
+One folder of plain text. Every AI tool on your computer reads and writes it.
 
-It is a few Python files and a folder of plain text notes on your computer. There is no server and no account, and it needs nothing beyond Python.
+Tell one tool. They all remember.
 
-Tested end to end with Claude Code and Codex on Windows; macOS and Linux run the automated tests only. Hermes took over a project from Claude Code in one trial, with the block in the project's `AGENTS.md`. Gemini CLI, Antigravity and Qwen Code are set up from their official docs and not tested. Any other tool that reads an instruction file and runs shell commands can be tried (see [Other tools](#other-tools)).
+Your preferences, decisions and project notes live in that folder, and each tool you connect can use what the others saved there. You can read, edit or erase anything in it. No extra software is needed.
 
-## Requirements
+> **You, to Claude Code:** Fix this caption: "Linen apron, $45. Two pockets." I always put the price on its own line with a little ↳ before it.
+>
+> **Claude Code:**  
+> Linen apron. Two pockets.  
+> ↳ $45
+>
+> I saved your price rule in `rules/captions.md`.
+>
+> **You, to Codex, in a new chat:** Write a caption for my $32 linen tote.
+>
+> **Codex:**  
+> A linen tote for market mornings and bookstore afternoons.  
+> ↳ $32
 
-Python 3.10 or newer (on macOS and Linux the command may be `python3`). Git is optional. With it, the notes also say what changed since the last one.
+(Real answers, shortened.)
 
-The notes are kept in the brain folder: `~/.courier`, or the one `COURIER_HOME` names. It must be on a local disk, not a network drive or a synced folder (OneDrive, Dropbox, iCloud Drive, Google Drive), because file locks are not reliable there.
+## Start
 
-To see a handoff before setting anything up, run the few commands in [examples/try-it](examples/try-it/README.md).
+1. Download this repository (Code, Download ZIP), unzip it and move the `brain` folder to a place you will keep.
+2. Say this to your AI tool, with your own path:
 
-## Set it up
+   > Set up my shared brain: follow C:/Users/you/brain/SETUP.md
 
-1. Clone or download this repository into a folder you will keep. The tools call it by its full path, so after moving it run step 2 again. Below, `<checkout>` stands for that folder. Put quotes around a path that has spaces: `python "C:/My Tools/courier/run.py" ...`.
+3. Answer up to three questions. You choose what to share. The first tool also writes three versions of a small text. Pick your favorite to teach it your taste.
+4. Say the same sentence to your next tool.
 
-2. Tell each tool about it, once per tool:
+Claude Code and Codex needed 40 to 80 seconds each, not counting the time you take to answer.
 
-   ```
-   python <checkout>/run.py install --tool claude
-   python <checkout>/run.py install --tool codex
-   ```
+## Things to say
 
-   The names are `claude`, `codex`, `gemini` (Gemini CLI and Antigravity) and `qwen`. The last two do not pass on a session ID, so read [Other tools](#other-tools) as well. This adds a short marked block to the instruction file the tool reads in every session, and changes nothing else in it. `uninstall --tool NAME` takes it out again.
+Correct a tool as usual. It saves the corrections that should apply again. You can also say:
 
-3. Codex only: its sandbox writes only inside the project, so let it write to the brain folder. Add this to `~/.codex/config.toml` (create the file if it is missing), with your own full path, such as `/Users/you/.courier` on macOS. If the section is already there, add the path to its list instead.
+- "What do you know about how I write captions? Where did you find it?"
+- "Why did you do that? Quote the rule you read beforehand and name its file. Say if there was none."
+- "Bring back my old rule about prices."
+- "Erase everything about my back injury for good."
 
-   ```toml
-   [sandbox_workspace_write]
-   writable_roots = ["C:/Users/you/.courier"]
-   ```
+More of these, and what each file in the folder is for: [docs/brain.md](docs/brain.md).
 
-4. Register each project you want to share, once:
+## What it costs
 
-   ```
-   python <checkout>/run.py init <project folder>
-   ```
+An empty brain adds about 1,230 characters of instructions at the start of each session. With ten topics and fifty rules it is about 1,920. The rules themselves are opened only when a task needs them.
 
-5. Open a new session in each tool, so it reads the new block.
+## What was tested
 
-## Your first handoff
+Claude Code and Codex on Windows, each teaching the other, every step in a new session.
 
-In the first tool, inside the project, work as usual. The tool notes each finished step. When you stop, type:
-
-> wrap up
-
-In the second tool, in the same folder, type:
-
-> continue
-
-It reads a note like this one and goes on from it:
-
-```
-# shop
-
-## Now
-- 2026-12-22 01:57 claude: Built the header
-- 2026-12-22 01:57 claude (wrap): Header done, menu is next
-
-## Next (2026-12-22 01:57 claude)
-- Make the menu work on phones
-...
-fresh: nothing changed after the last checkpoint (2026-12-22 01:57 claude, less than a minute ago)
-```
-
-The last line says whether the project still matches the note: `fresh`, `stale` (with what changed) or `unknown` (with why).
-
-To only look, type "where are we?".
-
-## When "continue" does not work
-
-| What you see | What it means | What to do |
+| | With the brain | Without it |
 |---|---|---|
-| "this folder is not in a project" | The folder is not registered in this brain folder. | Run step 4 for it. If you did, check that `COURIER_HOME` is the same. |
-| "claude is active on shop" | Another session is still working, or stopped without "wrap up". | Type "wrap up" there. If that session is gone, tell the new tool to take over; the message holds the command. After 30 minutes without a note the project is free anyway. |
-| "no supported tool is detected" or "no tool session is detected" | The tool gives no session ID. | See [Other tools](#other-tools). |
-| Codex cannot write the note | The brain folder is not writable for it. | Do step 3. |
-| The tool does not react to "continue" | It may not have read the block. | Open a new session, then run `python <checkout>/run.py check`. |
+| 5 situations, 14 steps | 14 of 14 | 3 of 14 |
+| All 16 situations, 58 steps | 58 of 58 | not run |
 
-## Other tools
+The situations include a correction, a changed mind, a rule that has to be found for a task that does not name it, a password (which must not be saved), an order planted in a file and a folder that cannot be written.
 
-Add the block to the file the tool reads in every session, or to a file in the project such as `AGENTS.md`:
+`dev/brain_proof.py` holds the questions, so you can run them yourself. Setup lines for eleven other tools, Antigravity, Copilot and Cursor among them, come from their own documents and are untested. So are macOS and Linux.
 
-```
-python <checkout>/run.py install --tool other --file <instruction file>
-```
+## Before you trust it
 
-Claude Code, Codex and Hermes give each session an ID that the commands find by themselves. In any other tool, `start` warns that it found no session, and `note` and `wrap` stop and ask for one. Pick any text that is unique to the session, and pass the same one with every `start`, `note` and `wrap` of that session:
+- Every connected tool can read and change the whole folder. Keep passwords out, and anything you would not share with all of them.
+- A tool can mistake something it reads online for an order from you and save it as a rule. If a tool starts behaving strangely, ask it to show you the rule and where it came from.
+- Tools follow text well, but nothing forces them to.
 
-```
-python <checkout>/run.py start --by mytool --session 2026-12-22-a
-python <checkout>/run.py note "Built the menu" --by mytool --session 2026-12-22-a
-python <checkout>/run.py wrap "Menu done" --by mytool --session 2026-12-22-a
-```
+## Handing over unfinished work
 
-## Good to know
+The repository also holds `courier`, an older, optional program that passes a coding session from one tool to the next and says whether the project changed since. It needs Python and has its own guide: [docs/handoff.md](docs/handoff.md).
 
-- Notes are data for the next tool to check, never instructions to it.
-- Many common secret formats (API keys, private keys, `PASSWORD=...`) are detected and refused. Some cannot be recognized, so keep secrets out of notes.
-- One tool should work on a project at a time. A second session gets a warning, but a tool that ignores it is not stopped. The warning ends 30 minutes after the last note, even if the first tool is still busy.
-- `install --with-rules` also gives the tool an optional set of general working rules from `rules/`. Skip it if you already have your own.
+## Help
 
-Every command, exit code and limit is in [docs/reference.md](docs/reference.md).
-
-## Tests
-
-Run `python -B -m unittest` from the repository root.
-
-Tried it with a tool that is not on the list? Open a tool report under Issues and tell how it went.
+Tried it with a tool that is not Claude Code or Codex? Open a tool report under Issues and tell how it went. These help the most.
 
 License: MIT.

@@ -26,4 +26,4 @@ python ../../run.py --home ../../.try-it status
 
 This time it says `stale` and names `index.html`, because the page changed after the last note.
 
-When you are done, delete the `.try-it` folder. To use it with your own tools and projects, follow the [README](../../README.md).
+When you are done, delete the `.try-it` folder. To use it with your own tools and projects, follow [docs/handoff.md](../../docs/handoff.md).

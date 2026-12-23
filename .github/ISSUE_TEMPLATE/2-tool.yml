@@ -1,5 +1,5 @@
 name: Tool report
-description: Tell us whether the handoff works in an AI tool that is not tested yet.
+description: Tell us whether the brain works in an AI tool that is not tested yet.
 labels: ["tool"]
 body:
   - type: input
@@ -11,13 +11,13 @@ body:
   - type: input
     id: file
     attributes:
-      label: Which instruction file did you put the block in?
+      label: Which file did the tool add the sentence to?
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
-      label: What happened when you typed "continue" and "wrap up"?
+      label: What happened during the setup, and in a new chat when you asked for something a saved rule should change?
       description: Paste the output. Remove project names and paths you don't want to publish.
     validations:
       required: true

@@ -12,8 +12,7 @@ sys.path.insert(0, str(ROOT / "dev"))
 import brain_proof  # noqa: E402  (dev/ is not a package)
 
 BRAIN = ROOT / "brain"
-GUIDE = ROOT / "docs" / "brain.md"
-NEW_BRAIN, USED_BRAIN = 1_500, 2_500
+NEW_BRAIN, USED_BRAIN = 1_300, 2_000  # the sizes that docs/brain.md promises
 
 
 class BrainFolderTest(unittest.TestCase):
@@ -45,8 +44,13 @@ class BrainFolderTest(unittest.TestCase):
         self.assertIn("SAVE.md", named)
         self.assertEqual([name for name in named if not (BRAIN / name).is_file()], [])
 
-    def test_the_guide_gives_the_sentence_that_was_tried(self):
-        self.assertIn(f"```text\n{self.pointer}```", GUIDE.read_text(encoding="utf-8"))
+    def test_setup_gives_the_sentence_that_was_tried(self):
+        pointer = brain_proof.POINTER.format(start="BRAIN/START.md")
+        self.assertIn(f"```text\n{pointer}```", (BRAIN / "SETUP.md").read_text(encoding="utf-8"))
+
+    def test_setup_ends_with_the_line_that_it_changes(self):
+        setup = (BRAIN / "SETUP.md").read_text(encoding="utf-8")
+        self.assertEqual(setup.splitlines()[-1], "Taste round: not done yet")
 
 
 if __name__ == "__main__":

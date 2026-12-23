@@ -1,14 +1,10 @@
 """The repository's own leak scan flags each kind it names and stays quiet on placeholders."""
 
-import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location("leak_scan", ROOT / "dev" / "leak_scan.py")
-leak_scan = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(leak_scan)
+from tests import leak_scan
 
 SLASH = chr(92)
 

@@ -1,12 +1,11 @@
-name: Bug report
+name: Problem
 description: Something does not work as expected.
 labels: ["bug"]
 body:
   - type: textarea
     id: steps
     attributes:
-      label: What did you do?
-      description: The steps or commands, one per line.
+      label: What did you say to the tool?
     validations:
       required: true
   - type: textarea
@@ -19,13 +18,13 @@ body:
     id: actual
     attributes:
       label: What happened instead?
-      description: Paste the output. Remove project names and paths you don't want to publish.
+      description: Paste the reply. Remove anything private.
     validations:
       required: true
   - type: input
     id: versions
     attributes:
-      label: Operating system, Python version and AI tool
-      placeholder: Windows 11, Python 3.12, Claude Code
+      label: AI tool, model and operating system
+      placeholder: Claude Code, Opus, Windows 11
     validations:
       required: true

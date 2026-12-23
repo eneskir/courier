@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      - run: python dev/leak_scan.py
+      - run: python tests/leak_scan.py
       - run: python -B -m unittest
 
   # The one check the branch rule requires, whatever the matrix holds.

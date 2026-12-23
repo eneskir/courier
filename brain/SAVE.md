@@ -1,15 +1,20 @@
 # Saving
 
-1. Follow the correction at once. If it is unclear where it applies, ask.
-2. Find the entry by meaning. A rule or a fact: rules/<topic>.md. A decision: decisions/<project or shared>/<subject>.md. Where a project stands and what is next: projects/<name>.md. One thing, one entry, one place.
-3. Replacing or removing a rule or decision: first add the old one to history.md as `date | file#key | old text`, check that it is there, then change it. To bring an old one back, save its old text the same way. If I ask you to erase something, delete it from every file, history.md too, and keep no copy. Project notes are simply rewritten.
-4. New rules file, or its main rule changed: update its line under Topics in START.md. At most 120 characters: when it applies, then its most important rule. Decisions and projects get no line; their file names are enough.
-5. I corrected you although the entry already says it? Then its wording failed. Rewrite it as a check to do right before the action.
-6. Open every changed file again. Check that the change is there and nothing else was lost, then tell me what changed and where.
+1. Follow the correction at once. Save what I said, never wider than I said it. If you are not sure where it belongs, choose the best place and tell me; do not wait for an answer.
+2. Find the entry by meaning. One thing, one entry, one place:
+   - true everywhere: me.md, under "With me"
+   - a rule or a fact for one kind of work: rules/<topic>.md
+   - anything about one project, its decisions and its own rules too: projects/<name>.md
+3. Open the file right before you change it, because another tool may have changed it. Change only that entry and leave everything else as it is. If a second copy lies beside it, such as "(conflicted copy)", show me the difference first.
+4. "Erase" or "for good": take it out of every file, history/ too, and keep no copy. Say that old chats, backups and synced copies may still have it.
+5. Any other change or removal of an entry: first add the old one to the end of history/<year-month>.md as `date | file#key | old text`, check that it is there, then change it and keep its key. To bring an old one back, save the current one the same way. Only the "Now" line of a project is simply rewritten.
+6. New rules file, or a rule that its topic line would not lead to: update the line under Topics in me.md. It says when the file is needed, in the words a task would use, and holds no rule itself. At most 100 characters.
+7. I corrected you although the entry already says it? If you had not opened the file, make its topic line clearer. If you had, rewrite the entry as a check to do right before the action.
+8. Open every changed file again. Check that the change is there and nothing else was lost, then tell me what changed and where.
 
 If writing fails, say what was saved and what was not, and keep following the correction. Never say it is saved, and do not use your own memory instead.
 
 ## Formats
-Rule: `- **downloads:** Ask before downloading any file.` Add a reason only when the rule is unclear without it.
-Decision file: what holds now, then why, then what was rejected.
-Topic line in START.md: `- rules/web.md: browsing, downloads, attachments. Ask before downloading.`
+Rule or fact: `- **downloads:** Ask before downloading any file.` Add a reason only when it is unclear without one.
+Topic line in me.md: `- rules/web.md: browsing, downloads, attachments`
+Project file: one line on what it is and its other names, then `Now (2026-12-23): calendar page done. Next: payment page.`, then its decisions and rules, one line each: `- **database:** PostgreSQL, because two people write at once. Rejected: SQLite.`

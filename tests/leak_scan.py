@@ -3,20 +3,20 @@
 Development tool, run in CI as a second gate: a commit made in the web editor or on a machine without a
 local scan is caught here. Scanning no file is a failure too, since "clean" over nothing proves nothing.
 
-    python dev/leak_scan.py
+    python tests/leak_scan.py
 
 Exit code: 0 clean, 1 findings, 2 nothing to scan or git could not be read.
 """
 
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-
-from shared_brain.checkpoint import is_credential_file, program
+CREDENTIAL_FILES = re.compile(r"(^|/)(\.env(\..*)?|\.?credentials\.json|\.git-credentials|\.npmrc|\.pypirc|\.netrc|\.dev\.vars"
+                              r"|key\.properties|id_(rsa|ed25519|ecdsa)|[^/]*\.(pem|key|p12|pfx|ppk|jks|keystore|kdbx))$", re.I)
 
 PATTERNS = {
     "private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
@@ -42,7 +42,7 @@ def scan_text(text):
 def scan(root, names):
     findings = []
     for name in names:
-        if is_credential_file(name):
+        if CREDENTIAL_FILES.search(name):
             findings.append((name, 0, "credential file"))
             continue
         try:
@@ -55,7 +55,7 @@ def scan(root, names):
 
 
 def main():
-    listed = subprocess.run([program("git"), "-C", str(ROOT), "ls-files", "-z"], capture_output=True)
+    listed = subprocess.run([shutil.which("git"), "-C", str(ROOT), "ls-files", "-z"], capture_output=True)
     names = [name for name in listed.stdout.decode("utf-8").split("\0") if name]
     if listed.returncode or not names:
         print("no tracked files to scan", file=sys.stderr)

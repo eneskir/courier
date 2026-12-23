@@ -49,4 +49,4 @@ Aynı soruya üç ayrı sohbette aynı cevabı verirsen araç bunu kural yapar v
 - Araç, internette okuduğu bir şeyi senin isteğin sanıp kaydedebilir. Her kaydı sana söylemesi istenir, o satırı oku. Tuhaf davranırsa hangi kurala uyduğunu sor.
 - Araçlar metne iyi uyar ama onları zorlayan bir şey yoktur.
 
-Windows'ta Claude Code ve Codex ile denendi, en yeni özellikler şimdilik yalnız Claude Code ile. macOS, Linux ve öteki araçlar henüz denenmedi. Bütün sonuçlar: [Evidence](evidence.md) (İngilizce).
+Windows'ta Claude Code ve Codex ile denendi, en yeni özellikler şimdilik yalnız Claude Code ile. macOS, Linux ve öteki araçlar henüz denenmedi. Bütün sonuçlar: [Evidence](evidence.md) (İngilizce). Benzer projelerle farkı: [Comparison](comparison.md) (İngilizce).

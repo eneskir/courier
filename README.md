@@ -70,7 +70,7 @@ Correct a tool as usual. It saves the corrections that should apply again. You c
 
 Give the same answer to the same question in three chats, and it becomes a rule, so the tool stops asking. Small models often forget to count.
 
-More of these: [How it works](docs/how-it-works.md).
+More of these: [How it works](docs/how-it-works.md). Not sure this is the right one for you? [Compared with other projects](docs/comparison.md).
 
 ## Does it work?
 

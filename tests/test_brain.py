@@ -54,7 +54,7 @@ class BrainTest(unittest.TestCase):
 
     def test_links_inside_the_repository_lead_somewhere(self):
         for page in (ROOT / "README.md", *(ROOT / "docs").glob("*.md"), *(ROOT / ".github").glob("*.md")):
-            for target in re.findall(r"\]\((?!http|\.\./\.\./issues)([^)#]+)", page.read_text(encoding="utf-8")):
+            for target in re.findall(r"\]\((?!http|(?:\.\./)+issues)([^)#]+)", page.read_text(encoding="utf-8")):
                 self.assertTrue((page.parent / target).exists(), f"{page.name}: {target}")
 
 

@@ -13,6 +13,17 @@ The files with capital names, START.md, SAVE.md and SETUP.md, belong to the brai
 
 End with this sentence for the next tool, with the real path: "Set up my shared brain: follow BRAIN/SETUP.md"
 
+## Connect my notes
+When I say "connect my notes to my shared brain", for a folder of notes I already have, such as an Obsidian vault. The notes stay where they are: change, copy, move, rename and delete nothing in them, and add no links between them.
+1. If I did not name the folder, ask. Read its own instruction file, if it has one, and the names of its folders and notes. Open a note only when its name does not tell what it is for, and never one that looks private.
+2. Show me the lines you would add to me.md, and ask: "Which of these notes are private? Shall I add these lines?"
+   - Under "With me", with the real path: `- **notes:** NOTES means C:/Users/you/Notes. Read a note there before a task it fits, as you would a rules file. A fact about me goes into its note there, in the way that folder already works. A rule for how tools should work goes into this brain.`
+   - Under "With me", if some are private: `- **private notes:** NOTES/Health.md, NOTES/Money.md. Open them only to answer me. Never quote them in public text, send them to a web service or copy them to another file, history/ included.`
+   - Under "Topics", at most 15 lines for the notes and folders a task would need, in the words a task would use: `- NOTES/Taste.md: any poster, logo, colour or layout`
+3. After my yes, add them and check that every path exists. If your tool needs permission to read or change that folder, show me the setting, as under Connect, and note it in connections.md.
+
+"Disconnect my notes": take only these lines out of me.md, the headings stay, and the settings that connections.md lists for them. The notes stay as they are.
+
 ## Update
 When I say "update my shared brain": get START.md, SAVE.md and SETUP.md from the folder `brain` at the address in the last line of this file. Tell me in a few lines what changes and ask before you replace anything. If one of the three holds a rule of mine, save it in its place first, following SAVE.md. Replace only these three.
 

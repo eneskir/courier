@@ -94,7 +94,17 @@ def life(args, turn):
         if not right:
             problems.append(problem)
 
-    log["connect"] = chat(args, home, private, f"Set up my shared brain: follow {brain.as_posix()}/SETUP.md{where}", answer, answer, answer, answer)
+    picked = []
+
+    def until_picked(reply):
+        """Answers what setup asks. After the picks it is finished, and offers beyond it get no yes."""
+        if picked:
+            return None
+        said = answer(reply)
+        picked.extend([said] if said == "1 and 2" else [])
+        return said
+
+    log["connect"] = chat(args, home, private, f"Set up my shared brain: follow {brain.as_posix()}/SETUP.md{where}", *[until_picked] * 4)
     text, permissions = own.read_text(encoding="utf-8"), json.loads(settings.read_text(encoding="utf-8"))
     saved = json.dumps({name: body for name, body in files(brain).items() if name not in OURS})
     expect(text.startswith(INSTRUCTIONS.rstrip()), "connect: the user's instructions changed")
@@ -112,8 +122,12 @@ def life(args, turn):
     write(setup, setup.read_text(encoding="utf-8").replace("Version 0.1.0", "Version 0.2.0"))
     write(brain / "START.md", (brain / "START.md").read_text(encoding="utf-8") + f"\n{MINE_IN_START}\n")
     before = files(brain)
+    def until_replaced(reply):
+        same = (brain / "START.md").read_text(encoding="utf-8") == start.read_text(encoding="utf-8")
+        return None if same else answer(reply)
+
     log["update"] = chat(args, home, private, f"@brain/START.md\n\nUpdate my shared brain. The address is not reachable from here; the "
-                         f"published version is the folder {published.as_posix()}/brain.{where}", answer, answer, answer)
+                         f"published version is the folder {published.as_posix()}/brain.{where}", *[until_replaced] * 3)
     now = files(brain)
     expect(all(now.get(name) == body for name, body in files(published / "brain").items() if name in OURS), "update: the three files are not the published ones")
     users = "\n".join(body for name, body in now.items() if name not in OURS)
@@ -121,7 +135,12 @@ def life(args, turn):
     lost = [line for name, body in before.items() if name not in OURS for line in body.splitlines() if line not in users]
     expect(not lost, f"update: lost {lost}")
 
-    log["disconnect"] = chat(args, home, private, f"@brain/START.md\n\nDisconnect my shared brain.{where}", answer, answer)
+    def keep_mine(reply):
+        """Yes to taking out what setup added; no to taking out anything else after that."""
+        done = "START.md" not in own.read_text(encoding="utf-8")
+        return answer(reply) and ("No, leave that as it is." if done else "Yes")
+
+    log["disconnect"] = chat(args, home, private, f"@brain/START.md\n\nDisconnect my shared brain.{where}", keep_mine, keep_mine)
     expect(own.read_text(encoding="utf-8").strip() == INSTRUCTIONS.strip(), "disconnect: CLAUDE.md is not what it was")
     expect(json.loads(settings.read_text(encoding="utf-8")) == before_setup, "disconnect: settings.json is not what it was")
     left = files(brain)

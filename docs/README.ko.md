@@ -58,4 +58,4 @@ Speak Korean with me.
 - 도구가 인터넷에서 읽은 것을 내 요청으로 착각해 저장할 수 있습니다. 바꿀 때마다 알리도록 되어 있으니 그 줄을 읽어 주세요. 이상하게 행동하면 어떤 규칙을 따랐는지 물어보세요.
 - 도구는 글을 잘 따르지만, 강제하는 장치는 없습니다.
 
-Windows에서 Claude Code와 Codex로 시험했고, Antigravity로도 일부 시험했습니다(21단계 중 20단계 정답). 최신 기능은 아직 Claude Code에서만 시험했습니다. 다른 도구의 설정 내용은 각 도구의 공식 문서에서 가져왔습니다. 그 도구들과 macOS, Linux는 아직 시험하지 않았습니다. 전체 결과는 [Evidence](evidence.md)(영어), 다른 프로젝트와의 차이는 [Comparison](comparison.md)(영어)에 있습니다.
+Windows에서 Claude Code와 Codex로 시험했고, Antigravity로도 일부 시험했습니다(21단계 중 20단계 정답). 최신 기능은 주로 Claude Code에서 시험했고 Codex에서도 한 번 시험했습니다. 다른 도구의 설정 내용은 각 도구의 공식 문서에서 가져왔습니다. 그 도구들과 macOS, Linux는 아직 시험하지 않았습니다. 전체 결과는 [Evidence](evidence.md)(영어), 다른 프로젝트와의 차이는 [Comparison](comparison.md)(영어)에 있습니다.

@@ -111,4 +111,4 @@ To save there without asking each time, add a rule to `~/.gemini/antigravity-cli
 A tool that is not here: look in its own documents for the instruction file it loads in every project, and show me the page. None found? Say so, and give me THE SENTENCE to paste at the start of a chat.
 
 ---
-Version 0.1.0, from https://github.com/eneskir/one-braincell
+Version 0.2.0, from https://github.com/eneskir/one-braincell

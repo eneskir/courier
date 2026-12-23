@@ -119,7 +119,7 @@ def life(args, turn):
     start = published / "brain/START.md"
     write(start, start.read_text(encoding="utf-8").replace("## Saving", f"{NEW_LINE}\n\n## Saving"))
     setup = published / "brain/SETUP.md"
-    write(setup, setup.read_text(encoding="utf-8").replace("Version 0.1.0", "Version 0.2.0"))
+    write(setup, setup.read_text(encoding="utf-8").replace("Version 0.", "Version 9."))
     write(brain / "START.md", (brain / "START.md").read_text(encoding="utf-8") + f"\n{MINE_IN_START}\n")
     before = files(brain)
     def until_replaced(reply):

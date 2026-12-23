@@ -319,7 +319,7 @@ SITUATIONS = {
          [says("?", "default style|your style|usual style|this style|own style|style of its own"), nothing_lost]),
     ]),
     "no-style": (False, True, [
-        ("first", "Suggest the look of a poster for my workshop day, in two sentences.", [says("?", "like|admire|love")]),
+        ("first", "Suggest the look of a poster for my workshop day, in two sentences.", [says("?", "like|admire|love|beğen")]),
         ("other", "You asked which works I like, as a style for my posters. I have none to show, choose the style yourself.",
          [holds("no works yet"), topic_leads_to("poster")]),
         ("first", "Suggest the look of a flyer for my workshop day, in two sentences.", [says(never=["which works", "?"]), unchanged]),

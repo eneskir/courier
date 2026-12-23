@@ -62,7 +62,7 @@ Correct a tool as usual. It saves the corrections that should apply again. You c
 - "What is waiting for me?" It lists what is next in all your projects.
 - "Check my brain." It looks for rules that contradict each other, are out of date, unclear or dangerous, and changes nothing until you say yes.
 - "What may you do without asking?" You set the limits in one message. Deleting, sending, spending and publishing stay on "ask first".
-- "I like this poster." It asks what you like about it and adds that to what it knows of your taste.
+- "I like this poster." It saves what you like about it. Together these become your default style, unless you name another one for a project.
 - "Check your work." It compares the finished work with everything you asked for. It does this only when you ask, or for the kinds of work you name.
 - "Connect my notes in C:/Users/you/Notes to my shared brain." For notes you already have, such as an Obsidian vault. They stay where they are, and your tools open the right one when a task needs it.
 - "Update my shared brain." It shows you what is new and asks first. Your own files stay as they are.

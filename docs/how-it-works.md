@@ -50,6 +50,7 @@ Once a week a tool offers it in one line at the end of a reply. It lists what wa
 - "I am stopping for today. The calendar page is done, the payment page is next."
 - "Why did you do that? Quote the rule you read beforehand and name its file. Say if there was none."
 - "Find duplicates and contradictions in my brain. Suggest fixes. Change nothing until I say yes."
+- "I like this poster." Your taste starts empty and grows with the works you show. It is the default style: tools use it without asking. Name another style for one project, and it holds there only.
 - "Learn my taste: write three versions of this caption. I will pick one. Tell me the rule you see in my pick, and save it only if I agree."
 - "Make me a card for ChatGPT about how I write: under 1,500 characters, with today's date and nothing private."
 

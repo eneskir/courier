@@ -1,7 +1,7 @@
 """Scan every tracked file for credential files, real-looking keys, email addresses and local user paths.
 
 Development tool, run in CI as a second gate: a commit made in the web editor or on a machine without a
-local scan is caught here. Scanning no file is a failure too, since "clean" over nothing proves nothing.
+local scan is caught here. A JPEG may hold nothing but the picture: no camera data, place, comment or attached bytes. Scanning no file is a failure too, since "clean" over nothing proves nothing.
 
     python tests/leak_scan.py
 
@@ -39,11 +39,32 @@ def scan_text(text):
             if not (kind in ALLOWED and ALLOWED[kind].search(match.group()))]
 
 
+def only_a_picture(data):
+    """A JPEG whose every segment is needed to draw it, with nothing behind its end."""
+    at = 2
+    while data[:2] == b"\xff\xd8" and data[at:at + 1] == b"\xff":
+        marker = data[at + 1:at + 2]
+        if marker == b"\xd9":
+            return at + 2 == len(data)
+        size = int.from_bytes(data[at + 2:at + 4], "big")
+        if marker not in b"\xc0\xc2\xc4\xda\xdb\xdd" and not (marker == b"\xe0" and size == 16):
+            return False
+        at += 2 + size
+        if marker == b"\xda":  # the picture itself runs up to the next marker
+            following = re.compile(rb"\xff[^\x00\xd0-\xd7]", re.S).search(data, at)
+            at = following.start() if following else len(data)
+    return False
+
+
 def scan(root, names):
     findings = []
     for name in names:
         if CREDENTIAL_FILES.search(name):
             findings.append((name, 0, "credential file"))
+            continue
+        if name.endswith(".jpg"):
+            if not only_a_picture((root / name).read_bytes()):
+                findings.append((name, 0, "more than a picture"))
             continue
         try:
             text = (root / name).read_text(encoding="utf-8")

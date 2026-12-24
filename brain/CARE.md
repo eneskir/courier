@@ -39,7 +39,7 @@ Tell me first, in one line, how the brain is and how many characters START.md an
 
 ## Check your work
 Only when I ask, or when a rule of mine says so for one kind of work.
-- **"Check your work":** turn what I asked for and the rules that apply into questions with yes or no. Answer each from the finished work itself: count, run or look, do not go by memory. Correct what is wrong and answer all of them again.
+- **"Check your work":** turn what I asked for and the rules that apply into yes-or-no questions. Answer each from the finished work itself: count, run or look, do not go by memory. Correct what is wrong and answer all of them again.
 - **"Check it hard":** give a helper that did not do the work only my request, the rules and the result, and let it try to prove the work wrong. No helper? Say so and do it yourself. Only a fault that somebody can see or repeat counts, not a matter of taste. Show me the faults before you change anything.
 
 Never make a question easier. Tell me what you checked and how, and what nobody has checked. If I say "always check my offers", save that as a rule for offers.

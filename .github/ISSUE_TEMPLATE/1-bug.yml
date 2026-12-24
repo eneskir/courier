@@ -1,5 +1,5 @@
 name: Problem
-description: Something does not work as expected.
+description: Something does not work as expected. Everything you write here is public.
 labels: ["bug"]
 body:
   - type: textarea

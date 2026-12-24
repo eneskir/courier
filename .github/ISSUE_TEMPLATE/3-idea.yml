@@ -1,5 +1,5 @@
 name: Idea
-description: Something you would like it to do.
+description: Something you would like it to do. Everything you write here is public.
 labels: ["enhancement"]
 body:
   - type: textarea

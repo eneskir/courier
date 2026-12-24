@@ -1,5 +1,5 @@
 name: Tool report
-description: Tell how it went in an AI tool that was not tried yet.
+description: Tell us how it went in an AI tool that has not been tried yet. Everything you write here is public.
 labels: ["tool"]
 body:
   - type: input
@@ -11,7 +11,7 @@ body:
   - type: input
     id: file
     attributes:
-      label: Which file did the tool add the sentence to?
+      label: Which file or setting did the tool add the line about your brain to? (Write "you" instead of your user name.)
     validations:
       required: true
   - type: textarea

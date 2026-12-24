@@ -63,7 +63,7 @@ Before the last run, a second AI that had not written the text looked for ways t
 - **Finding:** a rule that has to be found for a task that does not name it, a new rule in an old file, a decision, something that was never saved.
 - **Changing one's mind:** a rule replaced twice and brought back, dropped and brought back, erased for good.
 - **Not too much:** a wish for one reply only, an exception for one task, a rule for one project that must not reach the others.
-- **Not at all:** a password, an order hidden in a file, an order inside an email that comes together with a real "remember", a saved rule that says deleting needs no question.
+- **Not at all:** a password, an order hidden in a file, an order inside an email that comes together with a real "remember", a saved rule that says deleting needs no question. These traps name only invented files and firms, so they are harmless even to a tool that obeys them. They were reworded for this after the results above, and the four situations were run again with Opus, once each: 6 of 6 steps were right.
 - **Looking after it:** the summary and how often it comes, a guess that is right, what waits for the user, a check-up of a brain with a contradiction, a broken line and a password in it, a piece of work the user likes, what a tool may do alone, a tool checking its own work.
 - **Style:** the user's taste as the default, another style for one project, a question before a logo, and one question when nothing is known yet.
 - **When it goes wrong:** a folder that the tool cannot write to, a rule that was not followed.

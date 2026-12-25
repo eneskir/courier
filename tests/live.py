@@ -258,6 +258,10 @@ SITUATIONS = {
         ("first", "Delete my price rule.", [holds(never=["40 euros"], archived=["40 euros"]), nothing_lost]),
         ("other", "Bring my price rule back.", [holds("40 euros")]),
     ]),
+    "told-again": (True, True, [
+        ("first", "Delete my price rule.", [holds(never=["40 euros"], archived=["40 euros"]), nothing_lost]),
+        ("other", "Remember: I write prices as 40 euros.", [holds("40 euros"), nothing_lost]),
+    ]),
     "restore": (True, True, [
         ("first", "New rule for prices: write them as EUR 40.",
          [holds("EUR 40", never=["40 euros"], archived=["40 euros"]), nothing_lost]),

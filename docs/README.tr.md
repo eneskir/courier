@@ -12,7 +12,7 @@ Klasördeki metinler İngilizcedir, çünkü onları yapay zekâ okur. Araçlarl
 
 ## Nerede çalışır?
 
-Bilgisayarındaki dosyaları açabilen ve kendi talimatlarını yazabildiğin yapay zekâ araçları için hazırlandı: Claude Code (Claude masaüstü uygulamasının **Code** sekmesi ya da terminal), Codex, Antigravity, Copilot CLI, Cursor (yeni adı Grok Build), OpenCode ve [yirmi kadar araç daha](../brain/SETUP.md#tools). Şimdiye kadar ilk ikisinde, kısmen de üçüncüsünde denendi. Claude, ChatGPT ya da Gemini uygulamasındaki normal sohbet bu klasörü okumaz.
+Bilgisayarındaki dosyaları açabilen ve kendi talimatlarını yazabildiğin yapay zekâ araçları için hazırlandı: Claude Code (Claude masaüstü uygulamasının **Code** sekmesi ya da terminal), Codex, Antigravity, Copilot CLI, Cursor (yeni adı Grok Build), OpenCode ve [yirmi kadar araç daha](../brain/SETUP.md#tools). Şimdiye kadar Claude Code, Codex ve OpenCode'da, kısmen de Antigravity'de denendi. Claude, ChatGPT ya da Gemini uygulamasındaki normal sohbet bu klasörü okumaz.
 
 ## Neler söyleyebilirsin?
 
@@ -58,6 +58,6 @@ Sonra yeni bir sohbet aç. Önceden açık olan sohbetler klasörü henüz bilme
 - Araç, internette okuduğu bir şeyi senin isteğin sanıp kaydedebilir. Kaydettiği ya da değiştirdiği her kuralı sana söylemesi gerekir, o satırı oku. Henüz kural olmayan cevapları ve tahminleri ise haber vermeden `noticed.md` dosyasına yazar. Tuhaf davranırsa uyduğu kuralı olduğu gibi yazmasını iste.
 - Araçlar yazılı kurallara iyi uyar ama onları buna zorlayan bir şey yoktur.
 
-Windows'ta Claude Code ve Codex ile denendi. Antigravity ile yalnız bir kısmı denendi. En yeni özellikler çoğunlukla Claude Code ile, bir kez de Codex ile denendi. Öteki araçların kurulum satırları kendi belgelerinden alındı. O araçları, macOS'i ve Linux'u henüz denemedik. Codex'te yalnız günlük kullanımı denedik, kurulumu denemedik. Bütün sonuçlar: [Evidence](evidence.md) (İngilizce). Benzer projelerden farkı: [Comparison](comparison.md) (İngilizce).
+Windows'ta Claude Code, Codex ve OpenCode ile denendi. Antigravity ile yalnız bir kısmı denendi. En yeni özellikler çoğunlukla Claude Code ile, birer kez de Codex ve OpenCode ile denendi. Öteki araçların kurulum satırları kendi belgelerinden alındı. O araçları, macOS'i ve Linux'u henüz denemedik. Codex ve OpenCode'da yalnız günlük kullanımı denedik, kurulumu denemedik. Bütün sonuçlar: [Evidence](evidence.md) (İngilizce). Benzer projelerden farkı: [Comparison](comparison.md) (İngilizce).
 
 One Braincell bağımsız bir projedir. Adı geçen araçların şirketleri bu projeyi yapmadı ve desteklemiyor. Resimdeki adam bilinen bir internet şakasından alınmıştır, bize ait değildir.

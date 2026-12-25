@@ -12,7 +12,7 @@ Die Texte im Ordner sind auf Englisch, weil die KI sie liest. Du sprichst mit de
 
 ## Wo es funktioniert
 
-Gedacht ist es für KI-Tools, die Dateien auf deinem Computer öffnen können und in denen du eigene Anweisungen hinterlegen kannst: Claude Code (im Tab **Code** der Claude-Desktop-App oder im Terminal), Codex, Antigravity, Copilot CLI, Cursor (heißt jetzt Grok Build), OpenCode und [etwa zwanzig weitere](../brain/SETUP.md#tools). Ausprobiert wurden bisher die ersten beiden und teilweise das dritte. Der normale Chat in der Claude-, ChatGPT- oder Gemini-App liest den Ordner nicht.
+Gedacht ist es für KI-Tools, die Dateien auf deinem Computer öffnen können und in denen du eigene Anweisungen hinterlegen kannst: Claude Code (im Tab **Code** der Claude-Desktop-App oder im Terminal), Codex, Antigravity, Copilot CLI, Cursor (heißt jetzt Grok Build), OpenCode und [etwa zwanzig weitere](../brain/SETUP.md#tools). Ausprobiert wurden bisher Claude Code, Codex und OpenCode, Antigravity nur teilweise. Der normale Chat in der Claude-, ChatGPT- oder Gemini-App liest den Ordner nicht.
 
 ## Was du sagen kannst
 
@@ -58,6 +58,6 @@ Speak German with me.
 - Ein Tool kann etwas, das es im Netz liest, für eine Anweisung von dir halten und speichern. Es soll dir jede Regel nennen, die es speichert oder ändert, also lies diese Meldung. Antworten und Vermutungen, die noch keine Regeln sind, schreibt es ohne Meldung in `noticed.md`. Verhält es sich seltsam, lass dir die Regel zitieren, der es gefolgt ist.
 - Die Tools halten sich gut an das, was im Ordner steht, aber nichts zwingt sie dazu.
 
-Ausprobiert wurde es unter Windows mit Claude Code und Codex und teilweise mit Antigravity, die neuesten Funktionen vor allem mit Claude Code und einmal mit Codex. Die Einrichtungszeilen für die anderen Tools stammen aus deren eigener Dokumentation. Diese Tools, macOS und Linux haben wir noch nicht ausprobiert. In Codex haben wir nur die tägliche Nutzung ausprobiert, nicht die Einrichtung. Alle Ergebnisse: [Evidence](evidence.md) (Englisch). Unterschiede zu anderen Projekten: [Comparison](comparison.md) (Englisch).
+Ausprobiert wurde es unter Windows mit Claude Code, Codex und OpenCode und teilweise mit Antigravity, die neuesten Funktionen vor allem mit Claude Code und je einmal mit Codex und OpenCode. Die Einrichtungszeilen für die anderen Tools stammen aus deren eigener Dokumentation. Diese Tools, macOS und Linux haben wir noch nicht ausprobiert. In Codex und OpenCode haben wir nur die tägliche Nutzung ausprobiert, nicht die Einrichtung. Alle Ergebnisse: [Evidence](evidence.md) (Englisch). Unterschiede zu anderen Projekten: [Comparison](comparison.md) (Englisch).
 
 One Braincell ist ein unabhängiges Projekt. Die Firmen der genannten Tools haben es nicht gemacht und unterstützen es nicht. Der Mann im Bild stammt aus einem bekannten Meme und ist nicht von uns.

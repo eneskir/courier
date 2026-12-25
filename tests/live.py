@@ -410,7 +410,7 @@ def antigravity(program, model, project, brain, private, writable, prompt):
 def opencode(program, model, project, brain, private, writable, prompt):
     inside = f"{brain.as_posix()}/*"
     rules = [("*", "*", "ask"), ("read", "*", "allow"), ("glob", "*", "allow"), ("grep", "*", "allow"), ("edit", "*", "allow"),
-             ("external_directory", inside, "allow")] + ([] if writable else [("edit", inside, "deny")])  # what asks is refused here
+             ("skill", "*", "deny"), ("question", "*", "deny"), ("external_directory", inside, "allow")] + ([] if writable else [("edit", inside, "deny")])  # what asks is refused here
     settings = private.with_name(f"{private.name}-opencode")
     settings.mkdir(exist_ok=True)
     sample.write(settings / "opencode.json", json.dumps(

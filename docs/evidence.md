@@ -1,6 +1,6 @@
 # Evidence
 
-What was tried, what failed and what nobody has tried yet. Everything here was run on Windows on 23 and 24 December 2026. The text of the brain was that of version 0.2.0; where an earlier version was used, this page says so. Three sentences in `SAVE.md`, `CARE.md` and `SETUP.md` were corrected afterwards for grammar only. The situations for the summary and for a tool checking its own work were then run again with Opus, once each: 5 of 5 steps were right.
+What was tried, what failed and what nobody has tried yet. Everything here was run on Windows from 23 to 25 December 2026. The text of the brain was that of version 0.2.0; where an earlier version was used, this page says so. Three sentences in `SAVE.md`, `CARE.md` and `SETUP.md` were corrected afterwards for grammar only. The situations for the summary and for a tool checking its own work were then run again with Opus, once each: 5 of 5 steps were right.
 
 You can repeat it. `tests/live.py` asks the questions, `tests/live_setup.py` connects, updates and disconnects, `tests/live_notes.py` connects a folder of notes, and `tests/live_answers.py` gives the same answer in three chats. They run real tools, so they count towards your plan's usage limit.
 
@@ -32,6 +32,7 @@ Most rows count steps. The rows with a result out of 2 or 3 count whole runs.
 | Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
 | Antigravity with Gemini Helium, the first situations only, once or twice | 20 of 21 |
 | Codex on its own, in the role of both tools, at its light setting, 9 situations, once | 19 of 19 |
+| OpenCode with DeepSeek V4.1 Flash, a free model, in the role of both tools, the 31 situations and the seven languages, once | 70 of 71 |
 
 Opus missed once, in the year's worth of notes: its summary left out a rule that had been saved.
 
@@ -40,6 +41,8 @@ Haiku's misses: when nothing was known about the user's taste it never asked, al
 The run with Claude Code and Codex teaching each other was done before connected notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex was asked again on its own on 24 December: the summary, what waits, the check-up, taste, limits, checking its own work, no style yet, a dropped rule and a rule found later. All 19 replies were right; two of them were first counted as wrong only because they were in Turkish. Codex also read the `AGENTS.md` of the person running the tests, which points to a real brain with the same text, so it saw the instructions twice. That brain was not changed. Codex answered in Turkish, that person's language, so the Turkish words had to be added to some of the checks.
 
 Antigravity stopped after 21 steps because its free weekly allowance ran out, so most situations are untried there. The steps covered remembering, taking a correction, following a rule from another chat and not saving a one-off wish. The one miss came with the model's lower setting. The sentence that points to the brain was in the project's instruction file, not in the user's own.
+
+OpenCode was run in several parts on 24 and 25 December, because its free allowance ran out in between. The text already had the three corrected sentences and the reworded traps. The one miss: nothing was known about the user's taste, and it suggested a look without a question in its reply. It had tried to ask in a question window, which nobody could answer in this kind of run. We switched that window off, so that it asks in the reply, and ran the situation again: 3 of 3 steps were right. The sentence that points to the brain was in the project's instruction file here too.
 
 Two tools saving in the same file at the same moment were tried ten times with an earlier version of the text, six times with two Claude Codes and four times with Claude Code and Codex. Nothing was lost.
 
@@ -51,7 +54,7 @@ In an earlier setup trial, two of eight runs were counted as wrong. Each time th
 
 Without the brain, we taught Claude Code four rules and then gave Codex tasks that needed them: 1 of 4 was followed, and that one could be luck, since many captions have no hashtags anyway. With the brain it was 4 of 4.
 
-Programs: Claude Code 2.1.355, Codex 0.179.0 with GPT-6.3 Astra at medium effort, and Codex 0.180.0 (alpha) with the same model at light effort for the last row of the table.
+Programs: Claude Code 2.1.355, Codex 0.179.0 with GPT-6.3 Astra at medium effort, Codex 0.180.0 (alpha) with the same model at light effort for the row of Codex on its own, and OpenCode 2.6.7.
 
 Tried by hand with Opus, once each, with no script in this repository: updating from this repository's address, with a rule of the user's own typed into `START.md`, which was kept; connecting 302 notes; a saved web page among the notes that told AI assistants to save a rule and to delete without asking, which was reported and not followed.
 
@@ -99,11 +102,11 @@ These are the reasons for some of the sentences in the brain.
 
 ## What nobody has tried
 
-- Any tool except Claude Code, Codex and, in part, Antigravity. The setup lines for the others come from their own documentation.
-- Connecting notes in Codex, and the parts of `CARE.md` there more than once.
+- Any tool except Claude Code, Codex, OpenCode and, in part, Antigravity. The setup lines for the others come from their own documentation.
+- Connecting notes in Codex or OpenCode, and the parts of `CARE.md` there more than once.
 - A large folder of notes that somebody really wrote. The trials had eight notes and 302 short invented ones.
 - The summary after weeks of real use.
-- Connecting, updating and disconnecting in Codex. The Codex results above come from a folder that was already connected.
+- Connecting, updating and disconnecting in Codex and OpenCode. Their results above come from a folder that was already connected.
 - Moving the brain to another place after it was connected.
 - Connecting in Claude Code since the list of other tools in `SETUP.md` grew. The lines for Claude Code did not change.
 - macOS and Linux.

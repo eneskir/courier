@@ -34,7 +34,7 @@ When the folder has a new place: change the path everywhere connections.md says 
 When I say "disconnect my shared brain": show me the lines, then take out exactly what connections.md says was added for you, and nothing else, even on the same line. No entry there, or it does not fit what you find? Ask first. Open the files again and check them, then remove your lines from connections.md. The folder stays; deleting it is up to me. If connections.md names other tools, tell me that they are still connected.
 
 ## Tools
-`~` is the user folder, such as `C:/Users/you`. Claude Code and Codex were tried, Antigravity in part. The others come from their own documents, read in December 2026.
+`~` is the user folder, such as `C:/Users/you`. Claude Code, Codex and OpenCode were tried, Antigravity in part. The others come from their own documents, read in December 2026.
 
 THE SENTENCE, for every tool except Claude Code:
 

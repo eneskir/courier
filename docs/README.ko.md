@@ -12,7 +12,7 @@
 
 ## 쓸 수 있는 곳
 
-내 컴퓨터의 파일을 열 수 있고 내 지침을 적어 둘 곳이 있는 AI 도구에서 쓰도록 만들었습니다. Claude Code(Claude 데스크톱 앱의 **Code** 탭 또는 터미널), Codex, Antigravity, Copilot CLI, Cursor(지금 이름은 Grok Build), OpenCode, 그리고 [그 밖의 약 20가지 도구](../brain/SETUP.md#tools)입니다. 지금까지는 앞의 두 도구에서 시험했고, 세 번째 도구에서는 일부만 시험했습니다. Claude, ChatGPT, Gemini 앱의 일반 채팅은 이 폴더를 읽지 못합니다.
+내 컴퓨터의 파일을 열 수 있고 내 지침을 적어 둘 곳이 있는 AI 도구에서 쓰도록 만들었습니다. Claude Code(Claude 데스크톱 앱의 **Code** 탭 또는 터미널), Codex, Antigravity, Copilot CLI, Cursor(지금 이름은 Grok Build), OpenCode, 그리고 [그 밖의 약 20가지 도구](../brain/SETUP.md#tools)입니다. 지금까지는 Claude Code, Codex, OpenCode에서 시험했고, Antigravity에서는 일부만 시험했습니다. Claude, ChatGPT, Gemini 앱의 일반 채팅은 이 폴더를 읽지 못합니다.
 
 ## 이렇게 말해 보세요
 
@@ -58,6 +58,6 @@ Speak Korean with me.
 - 도구가 인터넷에서 읽은 것을 내 요청으로 착각해 저장할 수 있습니다. 규칙을 저장하거나 바꿀 때마다 알리라는 지침이 있으니 그 알림을 꼭 읽어 주세요. 아직 규칙이 아닌 답변과 추측은 알리지 않고 `noticed.md`에 적습니다. 도구가 이상하게 행동하면, 어떤 규칙을 따랐는지 그대로 인용해 달라고 하세요.
 - 도구는 글로 적힌 지침을 잘 따르지만, 이를 강제하는 장치는 없습니다.
 
-Windows에서 Claude Code와 Codex로 시험했고, Antigravity로도 일부 시험했습니다. 최신 기능은 주로 Claude Code에서 시험했고 Codex에서도 한 번 시험했습니다. 다른 도구의 설정에 넣을 줄은 각 도구의 공식 문서에서 가져왔습니다. 그 도구들과 macOS, Linux는 아직 시험하지 않았습니다. Codex에서는 평소 사용만 시험했고 설치 과정은 시험하지 않았습니다. 전체 결과는 [Evidence](evidence.md)(영어), 다른 프로젝트와의 차이는 [Comparison](comparison.md)(영어)에 있습니다.
+Windows에서 Claude Code, Codex, OpenCode로 시험했고, Antigravity로도 일부 시험했습니다. 최신 기능은 주로 Claude Code에서 시험했고 Codex와 OpenCode에서도 한 번씩 시험했습니다. 다른 도구의 설정에 넣을 줄은 각 도구의 공식 문서에서 가져왔습니다. 그 도구들과 macOS, Linux는 아직 시험하지 않았습니다. Codex와 OpenCode에서는 평소 사용만 시험했고 설치 과정은 시험하지 않았습니다. 전체 결과는 [Evidence](evidence.md)(영어), 다른 프로젝트와의 차이는 [Comparison](comparison.md)(영어)에 있습니다.
 
 One Braincell은 독립 프로젝트입니다. 이 글이나 그림에 나온 도구의 회사들이 만들거나 지원하는 프로젝트가 아닙니다. 그림 속 인물은 널리 알려진 밈에서 가져온 것으로, 저희 작품이 아닙니다.

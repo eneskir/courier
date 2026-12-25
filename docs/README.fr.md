@@ -12,7 +12,7 @@ Les textes du dossier sont en anglais, car c'est l'IA qui les lit. Vous parlez f
 
 ## Où cela fonctionne
 
-Il est prévu pour les outils d'IA qui peuvent ouvrir les fichiers de votre ordinateur et qui permettent d'enregistrer vos propres instructions : Claude Code (l'onglet **Code** de l'application de bureau Claude, ou le terminal), Codex, Antigravity, Copilot CLI, Cursor (devenu Grok Build), OpenCode et [une vingtaine d'autres](../brain/SETUP.md#tools). Seuls les deux premiers et, en partie, le troisième ont été essayés jusqu'ici. Dans l'application Claude, ChatGPT ou Gemini, une conversation ordinaire n'a pas accès au dossier.
+Il est prévu pour les outils d'IA qui peuvent ouvrir les fichiers de votre ordinateur et qui permettent d'enregistrer vos propres instructions : Claude Code (l'onglet **Code** de l'application de bureau Claude, ou le terminal), Codex, Antigravity, Copilot CLI, Cursor (devenu Grok Build), OpenCode et [une vingtaine d'autres](../brain/SETUP.md#tools). Seuls Claude Code, Codex, OpenCode et, en partie, Antigravity ont été essayés jusqu'ici. Dans l'application Claude, ChatGPT ou Gemini, une conversation ordinaire n'a pas accès au dossier.
 
 ## Ce que vous pouvez demander
 
@@ -58,6 +58,6 @@ Ouvrez ensuite une nouvelle conversation. Celles qui étaient déjà ouvertes ne
 - Un outil peut prendre quelque chose qu'il a lu en ligne pour une demande de votre part et l'enregistrer. Il a pour consigne de signaler chaque règle qu'il enregistre ou modifie : lisez bien ces messages. Les réponses et les suppositions qui ne sont pas encore des règles, il les note dans `noticed.md` sans le signaler. S'il se comporte bizarrement, demandez-lui de citer la règle qu'il a suivie.
 - Les outils suivent bien les instructions écrites, mais rien ne les y oblige.
 
-Essayé sous Windows avec Claude Code et Codex, et en partie seulement avec Antigravity ; les fonctions les plus récentes, surtout avec Claude Code et une fois avec Codex. Les lignes d'installation des autres outils viennent de leur propre documentation. Nous n'avons encore essayé ni ces outils, ni macOS, ni Linux. Dans Codex, nous n'avons essayé que l'usage quotidien, pas l'installation. Tous les résultats : [Evidence](evidence.md) (en anglais). Différences avec d'autres projets : [Comparison](comparison.md) (en anglais).
+Essayé sous Windows avec Claude Code, Codex et OpenCode, et en partie seulement avec Antigravity ; les fonctions les plus récentes, surtout avec Claude Code et une seule fois avec Codex et avec OpenCode. Les lignes d'installation des autres outils viennent de leur propre documentation. Nous n'avons encore essayé ni ces outils, ni macOS, ni Linux. Dans Codex et OpenCode, nous n'avons essayé que l'usage quotidien, pas l'installation. Tous les résultats : [Evidence](evidence.md) (en anglais). Différences avec d'autres projets : [Comparison](comparison.md) (en anglais).
 
 One Braincell est un projet indépendant : les entreprises dont les outils sont cités ne l'ont pas créé et ne le soutiennent pas. L'homme de l'image vient d'un mème connu et n'est pas de nous.

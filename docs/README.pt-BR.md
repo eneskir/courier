@@ -12,7 +12,7 @@ Os textos da pasta estão em inglês porque quem os lê é a IA. Você fala port
 
 ## Onde funciona
 
-Foi feito para ferramentas de IA que conseguem abrir arquivos do seu computador e têm um lugar para as suas próprias instruções: Claude Code (a aba **Code** do aplicativo Claude para desktop, ou o terminal), Codex, Antigravity, Copilot CLI, Cursor (agora Grok Build), OpenCode e [cerca de vinte outras](../brain/SETUP.md#tools). Até agora, foi testado com as duas primeiras e, em parte, com a terceira. O chat comum do aplicativo do Claude, do ChatGPT ou do Gemini não lê a pasta.
+Foi feito para ferramentas de IA que conseguem abrir arquivos do seu computador e têm um lugar para as suas próprias instruções: Claude Code (a aba **Code** do aplicativo Claude para desktop, ou o terminal), Codex, Antigravity, Copilot CLI, Cursor (agora Grok Build), OpenCode e [cerca de vinte outras](../brain/SETUP.md#tools). Até agora, foi testado com Claude Code, Codex e OpenCode e, em parte, com Antigravity. O chat comum do aplicativo do Claude, do ChatGPT ou do Gemini não lê a pasta.
 
 ## O que você pode pedir
 
@@ -58,6 +58,6 @@ Depois abra um chat novo. Os que já estavam abertos ainda não conhecem a pasta
 - Uma ferramenta pode confundir algo que leu na internet com um pedido seu e salvá-lo. Ela tem instruções para avisar sobre cada regra que salva ou altera, então leia esses avisos. As respostas e suposições que ainda não são regras ela anota em `noticed.md` sem avisar. Se ela se comportar de um jeito estranho, peça que ela cite a regra que seguiu.
 - As ferramentas costumam seguir bem as instruções escritas, mas nada as obriga a isso.
 
-Fizemos os testes no Windows com Claude Code e Codex, e só em parte com Antigravity. Os recursos mais novos foram testados sobretudo com Claude Code e uma vez com Codex. As linhas de configuração das outras ferramentas vêm da documentação delas. Ainda não testamos essas ferramentas, nem nada no macOS ou no Linux. No Codex, testamos só o uso diário, não a configuração inicial. Todos os resultados: [Evidence](evidence.md) (em inglês). Diferenças em relação a outros projetos: [Comparison](comparison.md) (em inglês).
+Fizemos os testes no Windows com Claude Code, Codex e OpenCode, e só em parte com Antigravity. Os recursos mais novos foram testados sobretudo com Claude Code e uma única vez com Codex e com OpenCode. As linhas de configuração das outras ferramentas vêm da documentação delas. Ainda não testamos essas ferramentas, nem nada no macOS ou no Linux. No Codex e no OpenCode, testamos só o uso diário, não a configuração inicial. Todos os resultados: [Evidence](evidence.md) (em inglês). Diferenças em relação a outros projetos: [Comparison](comparison.md) (em inglês).
 
 O One Braincell é um projeto independente: as empresas das ferramentas citadas não o fizeram nem o apoiam. O homem da imagem vem de um meme conhecido e não é nosso.

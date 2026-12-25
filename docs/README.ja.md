@@ -12,7 +12,7 @@
 
 ## どのツールで使えるか
 
-パソコンのファイルを開くことができ、自分用の指示を書いておく場所がある AI ツール向けに作られています。Claude Code（Claude デスクトップアプリの **Code** タブ、またはターミナル）、Codex、Antigravity、Copilot CLI、Cursor（現在の名前は Grok Build）、OpenCode、[ほか約 20 種類](../brain/SETUP.md#tools)です。これまでに試したのは最初の2つと、3つ目の一部だけです。Claude、ChatGPT、Gemini のアプリの通常のチャットでは、このフォルダーを読めません。
+パソコンのファイルを開くことができ、自分用の指示を書いておく場所がある AI ツール向けに作られています。Claude Code（Claude デスクトップアプリの **Code** タブ、またはターミナル）、Codex、Antigravity、Copilot CLI、Cursor（現在の名前は Grok Build）、OpenCode、[ほか約 20 種類](../brain/SETUP.md#tools)です。これまでに試したのは Claude Code、Codex、OpenCode と、Antigravity の一部だけです。Claude、ChatGPT、Gemini のアプリの通常のチャットでは、このフォルダーを読めません。
 
 ## 話しかけ方の例
 
@@ -58,6 +58,6 @@ Speak Japanese with me.
 - ツールが、ネットで読んだことをあなたの指示と取り違えて保存することがあります。ルールを保存または変更したときは毎回知らせるように指示してあるので、その知らせに目を通してください。まだルールになっていない答えや推測は、知らせずに `noticed.md` に書きます。様子がおかしいときは、従ったルールをそのまま引用するように頼んでください。
 - ツールは書かれた指示にたいてい従いますが、必ず従わせる仕組みはありません。
 
-Windows の Claude Code と Codex で試し、Antigravity でも一部を試しました。新しい機能は、主に Claude Code で試し、Codex でも一度試しました。ほかのツール向けの設定内容は、それぞれの公式ドキュメントに基づいています。それらのツールと macOS、Linux はまだ試していません。Codex で試したのは普段の使い方だけで、セットアップは試していません。すべての結果は [Evidence](evidence.md)（英語）、ほかのプロジェクトとの違いは [Comparison](comparison.md)（英語）にあります。
+Windows の Claude Code、Codex、OpenCode で試し、Antigravity でも一部を試しました。新しい機能は、主に Claude Code で試し、Codex と OpenCode でも一度ずつ試しました。ほかのツール向けの設定内容は、それぞれの公式ドキュメントに基づいています。それらのツールと macOS、Linux はまだ試していません。Codex と OpenCode で試したのは普段の使い方だけで、セットアップは試していません。すべての結果は [Evidence](evidence.md)（英語）、ほかのプロジェクトとの違いは [Comparison](comparison.md)（英語）にあります。
 
 One Braincell は独立したプロジェクトです。ここや画像に名前が出てくるツールの提供会社が作ったものでも、支援しているものでもありません。画像の人物は有名なミームのもので、私たちの作品ではありません。

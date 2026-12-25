@@ -26,7 +26,7 @@ An example with an invented shop:
 
 ## Where it works
 
-It is made for any AI tool that can open files on your computer and has a place for your own instructions. That includes Claude Code (the **Code** tab of the Claude desktop app, or the terminal), Codex, Antigravity, Copilot CLI, Cursor (now Grok Build), OpenCode and [about twenty more](brain/SETUP.md#tools). So far it has been [tried in the first two, and in part in the third](#does-it-work). The normal chat in the Claude, ChatGPT or Gemini app does not read the folder.
+It is made for any AI tool that can open files on your computer and has a place for your own instructions. That includes Claude Code (the **Code** tab of the Claude desktop app, or the terminal), Codex, Antigravity, Copilot CLI, Cursor (now Grok Build), OpenCode and [about twenty more](brain/SETUP.md#tools). So far it has been [tried in Claude Code, Codex and OpenCode, and in part in Antigravity](#does-it-work). The normal chat in the Claude, ChatGPT or Gemini app does not read the folder.
 
 ## What it can do
 
@@ -101,8 +101,9 @@ We tested it with short example situations that we wrote ourselves. Each step is
 | Claude Code with a small, low-cost model (Haiku) | 118 of 128 |
 | Claude Code and Codex teaching each other, before the newest features | 32 of 32 |
 | Codex alone at its light setting, the newest features, once | 19 of 19 |
+| OpenCode with a free model (DeepSeek V4.1 Flash), every situation, once | 70 of 71 |
 
-It was tried on Windows, with Claude Code and Codex, and in part with Antigravity: 20 of 21 steps, until its free weekly allowance ran out. The setup lines for the other tools come from their own documentation, and we have not tried them. In Codex we have tried only daily use, not the setup. We have not tried macOS or Linux either. [All results, and what failed along the way](docs/evidence.md).
+It was tried on Windows, with Claude Code, Codex and OpenCode, and in part with Antigravity: 20 of 21 steps, until its free weekly allowance ran out. The setup lines for the other tools come from their own documentation, and we have not tried them. In Codex and OpenCode we have tried only daily use, not the setup. We have not tried macOS or Linux either. [All results, and what failed along the way](docs/evidence.md).
 
 An empty brain adds about 620 tokens to each chat, roughly as much text as a long email. A token is a small piece of text, about four characters. The folder with a year's worth of notes adds about 1,070. Opening a rule costs a little extra.
 

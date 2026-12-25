@@ -58,6 +58,6 @@ Speak Simplified Chinese with me.
 - 工具可能把网上读到的东西误当成你的要求并保存下来。我们要求它每次保存或改动规则都告诉你，请留意这些提示。还没有成为规则的回答和猜测，它会直接记在 `noticed.md` 里，不另外提示。如果它表现异常，就让它原文引用所依据的规则。
 - 工具通常会照着写好的规则去做，但没有任何机制能强制它们遵守。
 
-已在 Windows 上用 Claude Code、Codex 和 OpenCode 试过，也用 Antigravity 试过一部分；最新的功能主要在 Claude Code 上试过，在 Codex 和 OpenCode 上各试过一次。其他工具的设置内容来自它们自己的文档。这些工具以及 macOS 和 Linux 我们还没有试过。在 Codex 和 OpenCode 上只试过日常使用，没有试过设置过程。全部结果见 [Evidence](evidence.md)（英文），与其他项目的区别见 [Comparison](comparison.md)（英文）。
+已在 Windows 上用 Claude Code、Codex 和 OpenCode 试过，也用 Antigravity 试过一部分；最新的功能主要在 Claude Code 上试过，在 Codex 和 OpenCode 上各试过一次。其他工具的设置内容来自它们自己的文档。这些工具以及 macOS 和 Linux 我们还没有试过。在 OpenCode 上只试过日常使用，没有试过设置过程；在 Codex 上只试过一部分设置过程。全部结果见 [Evidence](evidence.md)（英文），与其他项目的区别见 [Comparison](comparison.md)（英文）。
 
 One Braincell 是独立项目，文中和图中提到的工具的公司没有参与制作，也没有为它背书。图中人物出自一张广为流传的梗图，不是我们的作品。

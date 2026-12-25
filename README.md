@@ -103,7 +103,7 @@ We tested it with short example situations that we wrote ourselves. Each step is
 | Codex alone at its light setting, the newest features, once | 19 of 19 |
 | OpenCode with a free model (DeepSeek V4.1 Flash), every situation, once | 70 of 71 |
 
-It was tried on Windows, with Claude Code, Codex and OpenCode, and in part with Antigravity: 20 of 21 steps, until its free weekly allowance ran out. The setup lines for the other tools come from their own documentation, and we have not tried them. In Codex and OpenCode we have tried only daily use, not the setup. We have not tried macOS or Linux either. [All results, and what failed along the way](docs/evidence.md).
+It was tried on Windows, with Claude Code, Codex and OpenCode, and in part with Antigravity: 20 of 21 steps, until its free weekly allowance ran out. The setup lines for the other tools come from their own documentation, and we have not tried them. In OpenCode we have tried only daily use, not the setup, and in Codex the setup only in part. We have not tried macOS or Linux either. [All results, and what failed along the way](docs/evidence.md).
 
 An empty brain adds about 620 tokens to each chat, roughly as much text as a long email. A token is a small piece of text, about four characters. The folder with a year's worth of notes adds about 1,070. Opening a rule costs a little extra.
 

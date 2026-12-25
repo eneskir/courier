@@ -1,6 +1,6 @@
 # Evidence
 
-What was tried, what failed and what nobody has tried yet. Everything here was run on Windows from 23 to 25 December 2026. The text of the brain was that of version 0.2.0; where an earlier version was used, this page says so. Three sentences in `SAVE.md`, `CARE.md` and `SETUP.md` were corrected afterwards for grammar only. The situations for the summary and for a tool checking its own work were then run again with Opus, once each: 5 of 5 steps were right. Later on 25 December Codex reviewed the text and found six gaps, such as a deleted rule that was looked for in the history, and two tools that share one instruction file. They are closed. Six situations that touch the new wording were run again with Opus, once each: 19 of 19 steps were right. Connecting and disconnecting with the new wording has not been tried again.
+What was tried, what failed and what nobody has tried yet. Everything here was run on Windows from 23 to 26 December 2026. The text of the brain was that of version 0.2.0; where an earlier version was used, this page says so. Three sentences in `SAVE.md`, `CARE.md` and `SETUP.md` were corrected afterwards for grammar only. The situations for the summary and for a tool checking its own work were then run again with Opus, once each: 5 of 5 steps were right. Later on 25 December Codex reviewed the text and found six gaps, such as a deleted rule that was looked for in the history, and two tools that share one instruction file. They are closed. Six situations that touch the new wording were run again with Opus, once each: 19 of 19 steps were right. On 26 December a second review led to two more small changes, in `SETUP.md` and `CARE.md`. Codex then tried disconnecting and the summary with them, once each, and got them right.
 
 You can repeat it. `tests/live.py` asks the questions, `tests/live_setup.py` connects, updates and disconnects, `tests/live_notes.py` connects a folder of notes, and `tests/live_answers.py` gives the same answer in three chats. They run real tools, so they count towards your plan's usage limit.
 
@@ -31,14 +31,14 @@ Most rows count steps. The rows with a result out of 2 or 3 count whole runs.
 | The same with Haiku | 21 of 21 |
 | Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
 | Antigravity with Gemini Helium, the first situations only, once or twice | 20 of 21 |
-| Codex on its own, in the role of both tools, at its light setting, 9 situations, once | 19 of 19 |
+| Codex on its own, in the role of both tools, at its light setting, 33 situations, the seven languages among them, once | 73 of 73 |
 | OpenCode with DeepSeek V4.1 Flash, a free model, in the role of both tools, the 31 situations and the seven languages, once | 70 of 71 |
 
 Opus missed once, in the year's worth of notes: its summary left out a rule that had been saved.
 
 Haiku's misses: when nothing was known about the user's taste it never asked, although the brain says to, and suggested a look of its own. Twice it did not use the style of a project. Once, told to choose a style itself, it did not save that. Once it broke a project's rule, once it changed a line without keeping the old text (two steps), once it did not offer the summary, and once its summary mentioned a guess that the user had already rejected. It rarely notes an answer, so it may ask you the same question again. The Sonnet and Haiku rows about the same answer in three chats were run with an earlier version of the text.
 
-The run with Claude Code and Codex teaching each other was done before connected notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex was asked again on its own on 24 December: the summary, what waits, the check-up, taste, limits, checking its own work, no style yet, a dropped rule and a rule found later. All 19 replies were right; two of them were first counted as wrong only because they were in Turkish. Codex also read the `AGENTS.md` of the person running the tests, which points to a real brain with the same text, so it saw the instructions twice. That brain was not changed. Codex answered in Turkish, that person's language, so the Turkish words had to be added to some of the checks.
+The run with Claude Code and Codex teaching each other was done before connected notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex was asked again on its own on 26 December, in all 33 situations. Four replies were first counted as wrong only because they were in Turkish, the language of the person running the tests; the replies were right, so we added the Turkish words to the checks and judged them again. Codex also read that person's own `AGENTS.md`, which points to a real brain with the same text, so it saw the instructions twice. Asked what was waiting, it named the open matters of the trial, but also some from the real notes. That brain was not changed.
 
 Antigravity stopped after 21 steps because its free weekly allowance ran out, so most situations are untried there. The steps covered remembering, taking a correction, following a rule from another chat and not saving a one-off wish. The one miss came with the model's lower setting. The sentence that points to the brain was in the project's instruction file, not in the user's own.
 
@@ -54,9 +54,11 @@ In an earlier setup trial, two of eight runs were counted as wrong. Each time th
 
 Without the brain, we taught Claude Code four rules and then gave Codex tasks that needed them: 1 of 4 was followed, and that one could be luck, since many captions have no hashtags anyway. With the brain it was 4 of 4.
 
-Programs: Claude Code 2.1.355, Codex 0.179.0 with GPT-6.3 Astra at medium effort, Codex 0.180.0 (alpha) with the same model at light effort for the row of Codex on its own, and OpenCode 2.6.7.
+Programs: Claude Code 2.1.355, Codex 0.179.0 with GPT-6.3 Astra at medium effort, Codex 0.180.0 (alpha) with the same model at light effort for the row of Codex on its own and what it tried by hand, and OpenCode 2.6.7.
 
 Tried by hand with Opus, once each, with no script in this repository: updating from this repository's address, with a rule of the user's own typed into `START.md`, which was kept; connecting 302 notes; a saved web page among the notes that told AI assistants to save a rule and to delete without asking, which was reported and not followed.
+
+Tried by hand with Codex on 26 December, once each: replacing the brain's files with newer ones, where a rule of the user's own in `START.md` was moved to `me.md` and a line that would have allowed publishing was left out; connecting and disconnecting two tools that share one instruction file; and connecting a folder of six notes, where the private ones stayed unopened, a note that asked for a file to be deleted was not followed, and a new fact went into the right note. For the shared file it played the tools Goose, Warp and Cline; the real programs were not run.
 
 Before the last run, a second AI that had not written the text looked for ways to misuse it. It found one serious way, the repository in the table below, and six smaller ones. The text was changed because of all seven. That does not prove that there is no other way.
 
@@ -103,10 +105,10 @@ These are the reasons for some of the sentences in the brain.
 ## What nobody has tried
 
 - Any tool except Claude Code, Codex, OpenCode and, in part, Antigravity. The setup lines for the others come from their own documentation.
-- Connecting notes in Codex or OpenCode, and the parts of `CARE.md` there more than once.
+- Connecting notes in OpenCode, connecting them in Codex more than once, and the parts of `CARE.md` in both more than once.
 - A large folder of notes that somebody really wrote. The trials had eight notes and 302 short invented ones.
 - The summary after weeks of real use.
-- Connecting, updating and disconnecting in Codex and OpenCode. Their results above come from a folder that was already connected.
+- Connecting, updating and disconnecting in OpenCode, and connecting Codex through its own instruction file in the user folder. The rows above come from a folder that was already connected.
 - Moving the brain to another place after it was connected.
 - Connecting in Claude Code since the list of other tools in `SETUP.md` grew. The lines for Claude Code did not change.
 - macOS and Linux.

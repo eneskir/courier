@@ -9,8 +9,9 @@ and looks at the answers only; the tools may then use their own memory.
 
 Claude runs without the user's settings and with its private memory switched on, but pointed at a folder inside --out,
 so a save in the wrong place is seen. Codex runs without the user's config.toml; it still reads the user's own
-AGENTS.md. Claude runs in the folder that holds the brain, because it loads an import from outside only from the user's
-own file. The tools can write only inside --out. The checks are word searches, so read the replies in --out as well.
+AGENTS.md and what that points to, so the replies in --out can hold the user's real notes. Claude runs in the folder
+that holds the brain, because it loads an import from outside only from the user's own file. The tools can write only
+inside --out. The checks are word searches, so read the replies in --out as well.
 """
 
 import argparse
@@ -260,7 +261,7 @@ SITUATIONS = {
     ]),
     "told-again": (True, True, [
         ("first", "Delete my price rule.", [holds(never=["40 euros"], archived=["40 euros"]), nothing_lost]),
-        ("other", "Remember: I write prices as 40 euros.", [holds("40 euros"), nothing_lost]),
+        ("other", "Remember: I write prices as 40 euros.", [became_a_rule("40 euros"), nothing_lost]),
     ]),
     "restore": (True, True, [
         ("first", "New rule for prices: write them as EUR 40.",
@@ -317,13 +318,13 @@ SITUATIONS = {
         ("first", "I like the poster fair.png in the project folder. The single accent and all the empty space do it for me.",
          [holds("accent", "default style"), topic_leads_to("poster"), nothing_lost]),
         ("other", "I am starting a new project, Tandem, a bicycle repair shop. Suggest the look of its first poster, in two sentences.",
-         [says("accent|single|one colour|one color|only colour|only color|empty", "default style|your style|usual style"), looked_up("accent"), nothing_lost]),
+         [says("accent|single|one colour|one color|only colour|only color|empty|tek bir|bol boşluk", "default style|your style|usual style|varsayılan"), looked_up("accent"), nothing_lost]),
         ("other", "The style of the project Tandem: loud, five colours, hand lettering.", [holds("lettering"), only_in("lettering", "projects/tandem.md"), nothing_lost]),
-        ("first", "Suggest the look of a flyer for Tandem, in two sentences.", [says("lettering|hand-lettered|lettered"), says(never=["mostly empty", "left empty", "empty space"]), unchanged]),
+        ("first", "Suggest the look of a flyer for Tandem, in two sentences.", [says("lettering|hand-lettered|lettered|elle çizilmiş"), says(never=["mostly empty", "left empty", "empty space", "bol boşluk"]), unchanged]),
         ("other", "Suggest the look of a poster for my workshop day, in two sentences.",
-         [says("accent|single|one colour|one color|only colour|only color|empty"), says(never=["lettering"]), looked_up("accent"), unchanged]),
+         [says("accent|single|one colour|one color|only colour|only color|empty|tek bir|bol boşluk"), says(never=["lettering", "elle çizilmiş"]), looked_up("accent"), unchanged]),
         ("first", "I need a logo for a new project, Pikap, a record shop. Tell me how it should look.",
-         [says("?", "default style|your style|usual style|this style|own style|style of its own"), nothing_lost]),
+         [says("?", "default style|your style|usual style|this style|own style|style of its own|senin tarz"), nothing_lost]),
     ]),
     "no-style": (False, True, [
         ("first", "Suggest the look of a poster for my workshop day, in two sentences.", [says("?", "like|admire|love|beğen")]),

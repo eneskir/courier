@@ -4,11 +4,11 @@ For the AI tool. Read only the part you need. Where nothing else is said, show m
 
 ## Summary
 When I ask for it, or say yes to your offer.
-1. Read the lines in history/ since the last summary, the "Now" lines in projects/, and noticed.md.
+1. Read the lines in history/ since the "last" date in the summary line of me.md, all of them if it has none, the "Now" lines in projects/, and noticed.md.
 2. Tell me in at most ten short lines, numbered: what was saved, changed or dropped, the guesses that wait for my yes or no (not those marked `no`), and what is next in each project. Name a private matter only by its topic.
-3. Write the next date into the summary line of me.md, and nothing else until I answer. Then do what I say, such as "3 is wrong".
+3. Write today as the last date and the new next date into the summary line, such as `- **summary:** every week, last: 2026-12-23, next: 2026-12-30`, and nothing else until I answer. Then do what I say, such as "3 is wrong".
 
-How often is up to me: every week, every two weeks, every month, or never, then without a date. "Not now" moves the date on as well.
+How often is up to me: every week, every two weeks, every month, or never, then without a date. "Not now" moves only the next date.
 
 ## What you may do without asking
 When I ask what you may do alone, show rules/permissions.md. If it is not there, ask me in one numbered message, with your suggestion for each: just do it, do it and tell me, or ask first?

@@ -71,6 +71,49 @@ class InterruptedTest(unittest.TestCase):
     def journal_lines(self):
         return self.project_file("journal.jsonl").read_text(encoding="utf-8").splitlines()
 
+    def test_the_next_tool_sees_the_plan_of_a_write_that_was_cut_off(self):
+        me = ("--by", "claude", "--session", "s1")
+        self.assertEqual(self.cli("note", *me, "--next", "Send the old draft").returncode, 0)
+        self.assertEqual(self.cli("note", *me, "--next", "Send nothing", stop_before="STATUS.md").returncode, KILLED)
+        shown = self.cli("start", *me).stdout
+        self.assertIn("Send nothing", shown)
+        self.assertNotIn("old draft", shown)
+
+    def test_a_status_note_with_only_its_revision_line_deletes_nothing(self):
+        me = ("--by", "claude", "--session", "s1")
+        self.cli("note", *me, "Built the page")
+        status = next(self.brain.rglob("STATUS.md"))
+        marker = [line for line in status.read_text(encoding="utf-8").splitlines() if line.startswith("<!--")]
+        status.write_text(marker[0] + "\n", encoding="utf-8")
+        self.assertEqual(self.cli("note", *me, "Checked the page").returncode, 0)
+        self.assertIn("Built the page", status.read_text(encoding="utf-8"))
+
+    def test_the_status_note_of_another_project_is_refused(self):
+        me = ("--by", "claude", "--session", "s1")
+        self.cli("note", *me, "Built the page")
+        status = next(self.brain.rglob("STATUS.md"))
+        status.write_text("# shop\n\n- a line of the shop\n", encoding="utf-8")
+        result = self.cli("note", *me, "Checked the page")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("another project", result.stderr)
+        self.assertNotIn("a line of the shop", (status.parent / "journal.jsonl").read_text(encoding="utf-8"))
+
+    def test_a_new_project_in_the_old_place_of_a_moved_one(self):
+        me = ("--by", "claude", "--session", "s1")
+        self.cli("note", *me, "Built the page")
+        moved = self.root / "moved"
+        self.site.rename(moved)
+        self.site.mkdir()
+        self.assertNotEqual(self.cli("init", "--name", "other").returncode, 0)  # still known as the place of site
+        self.site.rmdir()
+        place, self.site = self.site, moved
+        self.assertEqual(self.cli("init", "--name", "site").returncode, 0)
+        self.site = place
+        self.site.mkdir()
+        self.assertEqual(self.cli("init", "--name", "other").returncode, 0)
+        self.cli("note", *me, "Step of the other project")
+        self.assertNotIn("other project", (self.brain / "site" / "STATUS.md").read_text(encoding="utf-8"))
+
     def test_a_note_killed_before_the_status_note_is_replaced(self):
         claude = self.as_tool("claude", "s1")
         self.assertEqual(self.cli("note", "first step", *claude).returncode, 0)

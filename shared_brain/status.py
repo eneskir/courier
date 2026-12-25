@@ -13,7 +13,7 @@ from .edits import UserEditError, user_edits
 from .lease import describe as describe_lease
 from .name import COMMAND
 from .records import EMPTY_JOURNAL_ID, USER
-from .render import GENERATED_MAX_BYTES, NOW_MAX, NOW_KINDS, REVISION, question_tag
+from .render import GENERATED_MAX_BYTES, NOW_MAX, NOW_KINDS, REVISION, question_tag, render
 from .store import (BrainError, DataError, FileError, UsageError, canonical, held_checkout, load_checkpoint_entries,
                     load_index, load_journal, on_network, project_for_folder, read_lease, read_text, record_values,
                     select_project)
@@ -119,6 +119,9 @@ class _State:
             except secret_scan.SecretFound as error:
                 self.problems.append((3, f"STATUS.md: {error}; the next write will refuse it"))
         self.current = list(self.records) + pending
+        if revision and not self.problems and self.records and self.records[-1].id != revision.group(1):
+            # A write was cut off after the journal: the file still shows the old plan.
+            self.note = render(project.name, self.current, tz).status
         try:
             self.lease = read_lease(files)
         except BrainError as error:

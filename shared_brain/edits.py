@@ -207,8 +207,8 @@ def _additions_plan(project, records, tz, have):
 def user_edits(project, records, actual, tz, now=None):
     """Records for the user's changes to the status note: added lines, deleted lines, a new Next list.
 
-    A missing or blank note is regenerated, never read as "the user deleted everything". Without a
-    single valid revision line naming a journal record, only additions are taken. Edits already in
+    A missing or blank note, also one with nothing but its revision line, is regenerated, never read
+    as "the user deleted everything". Without a single valid revision line naming a journal record, only additions are taken. Edits already in
     the journal after the note's revision (an interrupted write being retried) are not repeated, and
     a Next list written after the revision is never overridden. Where a Next item and another line
     share their text and it is unclear which one was deleted, neither changes.
@@ -216,7 +216,12 @@ def user_edits(project, records, actual, tz, now=None):
     if actual is None or not actual.strip():
         return []
     have, revision, note_tz = _read_note(actual)
+    if not have:
+        return []
     base = _base(records, revision) if revision else None
+    if base is None and have[0].startswith("# ") and have[0] not in (f"# {project}", *HEADINGS):
+        raise UserEditError(f"this looks like the note of another project, its first line is {redact(have[0])!r}; put the "
+                            f"right file back, or write '# {project}' there to keep its lines")
     if base is None:
         plan = _additions_plan(project, records, tz, have)
         pending = []

@@ -625,6 +625,8 @@ def register(brain, path, name=None, check=None):
         projects = load_index(brain)
         for project in projects.values():
             if any(canonical(known) == canonical(path) for known in project.paths):
+                if name is not None and find_by_name({project.id: project}, chosen) is None:
+                    raise UsageError(f"this folder already belongs to the project {project.name!r}")
                 return project, False
         existing = find_by_name(projects, chosen)
         if existing is not None and name is None:
@@ -633,7 +635,10 @@ def register(brain, path, name=None, check=None):
         if existing is not None:
             if check is not None:
                 check(existing.name)
-            project = Project(existing.id, existing.name, existing.paths + (path,), existing.last, existing.by)
+            # A project that moved leaves its old place, or a new project there would write into these notes.
+            stay = tuple(known for known in existing.paths if on_network(known) or os.path.isdir(known)
+                         or not os.path.isdir(os.path.dirname(known)))
+            project = Project(existing.id, existing.name, stay + (path,), existing.last, existing.by)
         else:
             project = Project(secrets.token_hex(6), chosen, (path,))
             _claim_folder(brain.project(chosen).folder, chosen)

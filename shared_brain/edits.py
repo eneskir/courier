@@ -219,7 +219,7 @@ def user_edits(project, records, actual, tz, now=None):
     if not have:
         return []
     base = _base(records, revision) if revision else None
-    if base is None and have[0].startswith("# ") and have[0] not in (f"# {project}", *HEADINGS):
+    if not base and have[0].startswith("# ") and have[0] not in (f"# {project}", *HEADINGS):
         raise UserEditError(f"this looks like the note of another project, its first line is {redact(have[0])!r}; put the "
                             f"right file back, or write '# {project}' there to keep its lines")
     if base is None:

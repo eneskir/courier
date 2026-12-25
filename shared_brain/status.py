@@ -103,6 +103,7 @@ class _State:
         self.files = files
         self.records = load_journal(files).records
         self.note = read_text(files.status)
+        self.shown = self.note  # what start prints
         self.problems = []  # (exit code for check, sentence)
         pending = []
         # Only a marker on a line of its own: a note may quote one.
@@ -119,9 +120,10 @@ class _State:
             except secret_scan.SecretFound as error:
                 self.problems.append((3, f"STATUS.md: {error}; the next write will refuse it"))
         self.current = list(self.records) + pending
-        if revision and not self.problems and self.records and self.records[-1].id != revision.group(1):
+        blank = not (self.note or "").strip()
+        if self.records and not self.problems and (blank or revision and self.records[-1].id != revision.group(1)):
             # A write was cut off after the journal: the file still shows the old plan.
-            self.note = render(project.name, self.current, tz).status
+            self.shown = render(project.name, self.current, tz).status
         try:
             self.lease = read_lease(files)
         except BrainError as error:
@@ -245,7 +247,7 @@ def block(brain, project, how, cwd, now, tz, brief=False, me=None, extra=()):
         if len(lines) < BRIEF_LINES_MAX:
             return lines[:1] + [elsewhere] + lines[1:]
         return lines[:-1] + [one_line(f"{elsewhere}; {lines[-1]}")]
-    note = _printable(state.note) if state.note is not None else "(no STATUS.md yet)"
+    note = _printable(state.shown) if state.shown is not None else "(no STATUS.md yet)"
     lines = [HEADER] + ([f"warning: {elsewhere}"] if elsewhere else []) + \
         [f"=== {project.name}: STATUS.md ===", note, "=== end of STATUS.md ===", one_line(state.verdict())]
     lines += [one_line(f"warning: {warning}") for warning in warnings]

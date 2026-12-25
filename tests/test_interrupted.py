@@ -78,6 +78,8 @@ class InterruptedTest(unittest.TestCase):
         shown = self.cli("start", *me).stdout
         self.assertIn("Send nothing", shown)
         self.assertNotIn("old draft", shown)
+        next(self.brain.rglob("STATUS.md")).unlink()
+        self.assertIn("Send nothing", self.cli("start", *me).stdout)
 
     def test_a_status_note_with_only_its_revision_line_deletes_nothing(self):
         me = ("--by", "claude", "--session", "s1")
@@ -92,11 +94,24 @@ class InterruptedTest(unittest.TestCase):
         me = ("--by", "claude", "--session", "s1")
         self.cli("note", *me, "Built the page")
         status = next(self.brain.rglob("STATUS.md"))
-        status.write_text("# shop\n\n- a line of the shop\n", encoding="utf-8")
-        result = self.cli("note", *me, "Checked the page")
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("another project", result.stderr)
+        for marker in ("", "<!-- rev 000000000000 +00:00 -->\n"):
+            status.write_text(f"# shop\n{marker}\n- a line of the shop\n", encoding="utf-8")
+            result = self.cli("note", *me, "Checked the page")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("another project", result.stderr)
         self.assertNotIn("a line of the shop", (status.parent / "journal.jsonl").read_text(encoding="utf-8"))
+
+    def test_a_project_whose_parent_folder_was_renamed(self):
+        old, new = self.root / "work", self.root / "archive"
+        (old / "shop").mkdir(parents=True)
+        self.site = old / "shop"
+        self.assertEqual(self.cli("init").returncode, 0)
+        old.rename(new)
+        self.site = new / "shop"
+        self.assertEqual(self.cli("init", "--name", "shop").returncode, 0)
+        (old / "shop").mkdir(parents=True)
+        self.site = old / "shop"
+        self.assertEqual(self.cli("init", "--name", "other").returncode, 0)
 
     def test_a_new_project_in_the_old_place_of_a_moved_one(self):
         me = ("--by", "claude", "--session", "s1")

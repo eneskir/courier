@@ -601,6 +601,13 @@ def _claim_folder(folder, name):
     raise UsageError(f"cannot use {name!r} as a project name ({problem}); pass another --name")
 
 
+def _disk_is_there(path):
+    """Whether the disk of a missing folder is connected; one that can be taken out may only be away."""
+    if os.name == "nt":
+        return os.path.isdir(os.path.splitdrive(path)[0] + os.sep)
+    return not path.startswith(("/Volumes/", "/media/", "/mnt/", "/run/media/"))
+
+
 def register(brain, path, name=None, check=None):
     """Add a checkout to the index and return (project, created).
 
@@ -636,8 +643,7 @@ def register(brain, path, name=None, check=None):
             if check is not None:
                 check(existing.name)
             # A project that moved leaves its old place, or a new project there would write into these notes.
-            stay = tuple(known for known in existing.paths if on_network(known) or os.path.isdir(known)
-                         or not os.path.isdir(os.path.dirname(known)))
+            stay = tuple(known for known in existing.paths if on_network(known) or os.path.isdir(known) or not _disk_is_there(known))
             project = Project(existing.id, existing.name, stay + (path,), existing.last, existing.by)
         else:
             project = Project(secrets.token_hex(6), chosen, (path,))

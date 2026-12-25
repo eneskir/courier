@@ -31,7 +31,7 @@ When I say "update my shared brain": get every file with a capital name from the
 When the folder has a new place: change the path everywhere connections.md says it was added, and in connections.md too. Name the tools whose files you could not change.
 
 ## Disconnect
-When I say "disconnect my shared brain": show me the lines, then take out exactly what connections.md says was added for you, and nothing else, even on the same line. Does connections.md name another tool for the same file? Then those lines stay for it. Are you the last one for that file? Take them out, also if your line says `already there`. No entry there, or it does not fit what you find? Ask first. Open the files again and check them, then remove your lines from connections.md. The folder stays; deleting it is up to me. If connections.md names other tools, tell me that they are still connected.
+When I say "disconnect my shared brain": show me the lines, then take out exactly what connections.md says was added for you, and nothing else, even on the same line. Does connections.md name another tool for the same file? Then those lines stay for it, and you tell me that you still read them too. Are you the last one for that file? Take them out, also if your line says `already there`; if no tool's line says who added them, ask first. No entry there, or it does not fit what you find? Ask first. Open the files again and check them, then remove your lines from connections.md. The folder stays; deleting it is up to me. If connections.md names other tools, tell me that they are still connected.
 
 ## Tools
 `~` is the user folder, such as `C:/Users/you`. Claude Code, Codex and OpenCode were tried, Antigravity in part. The others come from their own documents, read in December 2026.
